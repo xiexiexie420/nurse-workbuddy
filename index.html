@@ -133,15 +133,10 @@ function setMood(m) {
   showToast('今日心情：'+m);
 }
 function updateWeather() {
-  // 尝试获取真实天气（使用免费API）
-  var cached = Store.get('weatherCache', {});
-  var now = Date.now();
-  if (cached.time && now - cached.time < 1800000) { // 30分钟内缓存
-    weatherData = cached.data;
-    displayWeather();
-    return;
-  }
-  // 尝试多个免费天气API
+  // 直接使用默认天气，避免API请求阻塞加载
+  weatherData = {city:'广州',temp:'32°C',desc:'多云',icon:'⛅'};
+  displayWeather();
+  // 异步尝试获取真实天气（不阻塞页面）
   try {
     fetch('https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=113.26&current_weather=true&timezone=Asia/Shanghai')
       .then(function(r){return r.json();})
@@ -150,17 +145,11 @@ function updateWeather() {
         var code = w.weathercode;
         var icons = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',51:'🌦️',61:'🌧️',80:'🌧️'};
         weatherData = {city:'广州',temp:w.temperature+'°C',desc:getWeatherDesc(code),icon:icons[code]||'☁️'};
-        Store.set('weatherCache', {time:now, data:weatherData});
+        Store.set('weatherCache', {time:Date.now(), data:weatherData});
         displayWeather();
       })
-      .catch(function(){
-        weatherData = {city:'广州',temp:'32°C',desc:'多云',icon:'⛅'};
-        displayWeather();
-      });
-  } catch(e) {
-    weatherData = {city:'广州',temp:'--°C',desc:'点击刷新',icon:'🌤️'};
-    displayWeather();
-  }
+      .catch(function(){});
+  } catch(e) {}
 }
 function getWeatherDesc(code) {
   var map = {0:'晴天',1:'大部晴',2:'多云',3:'阴天',45:'雾',51:'小雨',61:'中雨',80:'阵雨'};
