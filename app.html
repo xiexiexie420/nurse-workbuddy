@@ -1120,7 +1120,16 @@ function initAll() {
   // 自动添加行程第一天
   if (document.querySelectorAll('#tripDailyPlan .timeline-item').length === 0) addTripDay();
 }
-setTimeout(initAll, 300);
+setTimeout(function(){
+  try { initAll(); } catch(e) {
+    console.error('Init error:', e);
+    // 确保至少日期和基础内容显示
+    initDate();
+    document.getElementById('homeDate').textContent = (new Date().getMonth()+1)+'月'+new Date().getDate()+'日';
+    document.getElementById('countdownNum').textContent = Math.ceil((new Date(2027,11,18)-new Date())/(1000*60*60*24));
+    document.getElementById('homeWeather').textContent = '⛅ 广州 · 32°C · 多云';
+  }
+}, 100);
 // 监听行程预算输入
 document.addEventListener('input', function(e){
   if (['tripCostTransport','tripCostHotel','tripCostFood','tripCostTicket'].indexOf(e.target.id)>-1) updateTripCost();
