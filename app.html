@@ -1,0 +1,1142 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><meta name="theme-color" content="#87CEEB"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="护士工作台"><link rel="manifest" href="data:application/json,{}"><title>护士工作台 · 蓝色护眼版</title><style>:root{--c-primary:#87CEEB;--c-primary-deep:#4682B4;--c-primary-light:#B0D8E8;--c-bg:#F5F7FA;--c-card:#FFFFFF;--c-card-alt:#EAF2F8;--c-text:#2C3E50;--c-text-blue:#1B3A5C;--c-text-sub:#5D7A96;--c-accent:#7FB3D5;--c-success:#5DADE2;--c-warn:#F0B27A;--c-danger:#E59866;--c-border:#D6EAF8;--c-shadow:rgba(70,130,180,0.12);--c-shadow-hover:rgba(70,130,180,0.22);--sidebar-w:220px;--radius:16px;--radius-sm:10px;--transition:0.35s cubic-bezier(0.4,0,0.2,1);}[data-theme="dark"]{--c-primary:#5B9BD5;--c-primary-deep:#2E5C8A;--c-primary-light:#3A6B8C;--c-bg:#0F1B2D;--c-card:#16263E;--c-card-alt:#1B304A;--c-text:#C8D6E5;--c-text-blue:#87CEEB;--c-text-sub:#7B9CB8;--c-accent:#4A7FA7;--c-success:#4A90C2;--c-warn:#D49356;--c-danger:#C97650;--c-border:#234060;--c-shadow:rgba(0,0,0,0.3);--c-shadow-hover:rgba(70,130,180,0.15);}*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}html{font-size:16px;}body{font-family:-apple-system,"PingFang SC","Microsoft YaHei","Helvetica Neue",sans-serif;background:var(--c-bg);color:var(--c-text);line-height:1.6;transition:background var(--transition),color var(--transition);overflow-x:hidden;}.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:linear-gradient(180deg,var(--c-primary-deep),var(--c-primary));z-index:300;display:flex;flex-direction:column;transition:transform var(--transition),background var(--transition);overflow-y:auto;}.sidebar-header{padding:18px 16px 14px;color:#fff;border-bottom:1px solid rgba(255,255,255,0.15);}.sidebar-header h2{font-size:1.05rem;font-weight:700;text-shadow:0 1px 4px rgba(0,0,0,0.1);}.sidebar-header p{font-size:0.68rem;opacity:0.8;margin-top:2px;}.sidebar-nav{flex:1;padding:10px 8px;}.sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:3px;border-radius:10px;color:rgba(255,255,255,0.85);cursor:pointer;font-size:0.85rem;transition:all var(--transition);position:relative;}.sidebar-item:hover{background:rgba(255,255,255,0.15);color:#fff;}.sidebar-item.active{background:rgba(255,255,255,0.25);color:#fff;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,0.1);}.sidebar-item.active::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:60%;background:#fff;border-radius:0 3px 3px 0;}.sidebar-item .s-icon{font-size:1.15rem;flex-shrink:0;transition:transform var(--transition);}.sidebar-item:active .s-icon{transform:scale(0.85);}.sidebar-item.active .s-icon{transform:scale(1.1);}.sidebar-footer{padding:12px 16px;border-top:1px solid rgba(255,255,255,0.15);display:flex;gap:8px;align-items:center;}.sidebar-footer .theme-toggle{background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);border-radius:20px;padding:6px 14px;color:#fff;font-size:0.78rem;cursor:pointer;transition:all var(--transition);flex:1;text-align:center;}.sidebar-footer .theme-toggle:active{transform:scale(0.92);}.sidebar-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:250;opacity:0;pointer-events:none;transition:opacity var(--transition);}.sidebar-overlay.show{opacity:1;pointer-events:auto;}.menu-toggle{display:none;background:rgba(255,255,255,0.25);border:1.5px solid rgba(255,255,255,0.4);border-radius:10px;padding:8px 12px;color:#fff;font-size:1.3rem;cursor:pointer;transition:all var(--transition);line-height:1;box-shadow:0 2px 8px rgba(0,0,0,0.1);}.menu-toggle:active{transform:scale(0.9);background:rgba(255,255,255,0.4);}.main-area{margin-left:var(--sidebar-w);transition:margin-left var(--transition);min-height:100vh;}.topbar{position:sticky;top:0;z-index:100;background:linear-gradient(135deg,var(--c-primary),var(--c-primary-deep));padding:12px 20px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px var(--c-shadow);transition:background var(--transition);}.topbar h1{color:#fff;font-size:1.1rem;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,0.1);}.topbar .subtitle{color:rgba(255,255,255,0.8);font-size:0.72rem;margin-top:1px;}.topbar-right{display:flex;gap:10px;align-items:center;}.date-badge{background:rgba(255,255,255,0.15);border-radius:20px;padding:6px 12px;color:#fff;font-size:0.72rem;}.main-content{padding:14px 16px 30px;max-width:800px;margin:0 auto;}@media (max-width:768px){.sidebar{transform:translateX(-100%);width:250px;}.sidebar.open{transform:translateX(0);}.sidebar-overlay.show + .sidebar{transform:translateX(0);}.main-area{margin-left:0;}.menu-toggle{display:block;}.main-content{padding:12px 12px 30px;}}@media (max-width:380px){.grid-2{grid-template-columns:1fr !important;}}.card{background:var(--c-card);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 2px 10px var(--c-shadow);border:1px solid var(--c-border);transition:all var(--transition);}.card:hover{box-shadow:0 4px 16px var(--c-shadow-hover);}.card-title{font-size:1rem;font-weight:600;color:var(--c-text-blue);margin-bottom:12px;display:flex;align-items:center;gap:8px;}.card-title .icon{font-size:1.15rem;}.card-subtitle{font-size:0.82rem;color:var(--c-text-sub);margin-bottom:10px;}.module-page{display:none;animation:fadeInUp 0.4s ease;}.module-page.active{display:block;}@keyframes fadeInUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}.btn{display:inline-block;padding:8px 18px;border-radius:20px;border:none;cursor:pointer;font-size:0.85rem;font-weight:500;transition:all var(--transition);}.btn-primary{background:linear-gradient(135deg,var(--c-primary),var(--c-primary-deep));color:#fff;box-shadow:0 2px 8px var(--c-shadow);}.btn-primary:active{transform:scale(0.95);}.btn-outline{background:transparent;border:1.5px solid var(--c-primary);color:var(--c-primary-deep);}.btn-outline:active{transform:scale(0.95);}.btn-warn{background:var(--c-warn);color:#fff;}.btn-sm{padding:5px 12px;font-size:0.78rem;}.tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:0.7rem;font-weight:500;}.tag-blue{background:var(--c-card-alt);color:var(--c-primary-deep);}.tag-orange{background:#FDF2E9;color:var(--c-warn);}.tag-green{background:#E8F8F0;color:#27AE60;}.tag-red{background:#FDEDEC;color:var(--c-danger);}[data-theme="dark"] .tag-orange{background:#3D2E1F;}[data-theme="dark"] .tag-green{background:#1A3328;}[data-theme="dark"] .tag-red{background:#3D2222;}.check-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:var(--radius-sm);background:var(--c-card-alt);margin-bottom:8px;transition:all var(--transition);cursor:pointer;}.check-item:hover{background:var(--c-primary-light);}[data-theme="dark"] .check-item:hover{background:var(--c-primary-deep);}.check-item.done{opacity:0.6;}.check-item.done .check-text{text-decoration:line-through;}.check-box{width:22px;height:22px;border-radius:50%;border:2px solid var(--c-primary);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all var(--transition);position:relative;}.check-item.done .check-box{background:var(--c-primary);border-color:var(--c-primary);}.check-box svg{width:14px;height:14px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset 0.4s ease 0.1s;}.check-item.done .check-box svg{stroke-dashoffset:0;}.check-text{font-size:0.88rem;flex:1;}.check-tag{font-size:0.65rem;padding:2px 8px;border-radius:8px;}.check-delay{font-size:0.65rem;padding:2px 8px;border-radius:8px;background:var(--c-warn);color:#fff;}.progress-bar{height:8px;background:var(--c-card-alt);border-radius:4px;overflow:hidden;margin:8px 0;}.progress-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--c-primary),var(--c-primary-deep));transition:width 1.2s cubic-bezier(0.4,0,0.2,1);width:0;}.tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}.tab-btn{padding:7px 14px;border-radius:18px;white-space:nowrap;background:var(--c-card-alt);color:var(--c-text-sub);font-size:0.8rem;cursor:pointer;border:1px solid transparent;transition:all var(--transition);flex-shrink:0;}.tab-btn.active{background:linear-gradient(135deg,var(--c-primary),var(--c-primary-deep));color:#fff;box-shadow:0 2px 8px var(--c-shadow);}.tab-content{display:none;animation:fadeIn 0.3s ease;}.tab-content.active{display:block;}@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}.info-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--c-border);font-size:0.85rem;}.info-row:last-child{border-bottom:none;}.info-row .label{color:var(--c-text-sub);}.info-row .value{color:var(--c-text-blue);font-weight:500;}.stat-num{font-size:1.6rem;font-weight:700;color:var(--c-primary-deep);transition:all 0.6s ease;}[data-theme="dark"] .stat-num{color:var(--c-primary);}input[type="text"],input[type="number"],input[type="date"],textarea,select{width:100%;padding:10px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--c-border);background:var(--c-card);color:var(--c-text);font-size:0.88rem;transition:border-color var(--transition);}input:focus,textarea:focus,select:focus{outline:none;border-color:var(--c-primary);}textarea{resize:vertical;min-height:60px;}.collapse-head{display:flex;justify-content:space-between;align-items:center;cursor:pointer;padding:10px 0;}.collapse-arrow{transition:transform var(--transition);font-size:0.8rem;color:var(--c-text-sub);}.collapse-item.open .collapse-arrow{transform:rotate(90deg);}.collapse-body{max-height:0;overflow:hidden;transition:max-height 0.4s ease;}.collapse-item.open .collapse-body{max-height:3000px;}.quiz-option{padding:12px 14px;margin-bottom:8px;border-radius:var(--radius-sm);background:var(--c-card-alt);cursor:pointer;transition:all var(--transition);border:2px solid transparent;font-size:0.85rem;display:flex;gap:8px;align-items:flex-start;}.quiz-option:hover{background:var(--c-primary-light);}.quiz-option.selected{border-color:var(--c-primary);background:var(--c-primary-light);}.quiz-option.correct{border-color:var(--c-success);background:rgba(93,173,226,0.15);}.quiz-option.wrong{border-color:var(--c-danger);background:rgba(229,152,102,0.12);}.quiz-option .opt-label{font-weight:600;color:var(--c-primary-deep);flex-shrink:0;}.step-list{counter-reset:step;}.step-item{position:relative;padding:10px 0 10px 36px;border-bottom:1px solid var(--c-border);font-size:0.85rem;}.step-item:last-child{border-bottom:none;}.step-item::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:10px;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--c-primary),var(--c-primary-deep));color:#fff;font-size:0.75rem;font-weight:600;display:flex;align-items:center;justify-content:center;}.bake-card{border-radius:var(--radius);overflow:hidden;margin-bottom:12px;border:1px solid var(--c-border);background:var(--c-card);transition:all var(--transition);}.bake-card:hover{box-shadow:0 4px 16px var(--c-shadow-hover);}.bake-header{padding:14px 16px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}.bake-name{font-weight:600;font-size:0.95rem;color:var(--c-text-blue);display:flex;gap:8px;align-items:center;}.bake-body{max-height:0;overflow:hidden;transition:max-height 0.45s ease;}.bake-card.open .bake-body{max-height:4000px;}.bake-body-inner{padding:0 16px 16px;}.bake-section-title{font-size:0.8rem;font-weight:600;color:var(--c-primary-deep);margin:12px 0 6px;display:flex;align-items:center;gap:6px;}.loading-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--c-primary);animation:dotPulse 1.4s infinite ease-in-out;}.loading-dot:nth-child(2){animation-delay:0.2s;}.loading-dot:nth-child(3){animation-delay:0.4s;}@keyframes dotPulse{0%,80%,100%{opacity:0.3;transform:scale(0.8);}40%{opacity:1;transform:scale(1.2);}}.word-card{background:linear-gradient(135deg,var(--c-primary),var(--c-primary-deep));border-radius:var(--radius);padding:28px 20px;text-align:center;color:#fff;margin-bottom:14px;cursor:pointer;transition:transform 0.5s;box-shadow:0 4px 14px var(--c-shadow);}.word-card:active{transform:scale(0.97);}.word-card .word{font-size:1.6rem;font-weight:700;margin-bottom:6px;}.word-card .phonetic{font-size:0.85rem;opacity:0.85;margin-bottom:10px;}.word-card .meaning{font-size:0.9rem;opacity:0;transition:opacity 0.4s;min-height:20px;}.word-card.flipped .meaning{opacity:1;}.month-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;}.month-btn{padding:8px 4px;border-radius:10px;text-align:center;font-size:0.78rem;cursor:pointer;transition:all var(--transition);background:var(--c-card-alt);color:var(--c-text-sub);border:1px solid transparent;}.month-btn.active{background:var(--c-primary-deep);color:#fff;}.toast{position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--c-text-blue);color:#fff;padding:10px 22px;border-radius:22px;font-size:0.82rem;opacity:0;transition:all 0.4s ease;z-index:400;pointer-events:none;}[data-theme="dark"] .toast{background:var(--c-primary-deep);}.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}.remind-bubble{background:var(--c-card-alt);border-left:3px solid var(--c-primary);padding:10px 14px;border-radius:8px;margin-bottom:8px;font-size:0.82rem;display:flex;gap:8px;align-items:flex-start;}.empty-hint{text-align:center;color:var(--c-text-sub);font-size:0.82rem;padding:20px;}.budget-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:var(--radius-sm);background:var(--c-card-alt);margin-bottom:6px;font-size:0.85rem;transition:all var(--transition);}.budget-item:active{transform:scale(0.98);}.budget-amount.income{color:var(--c-success);}.budget-amount.expense{color:var(--c-danger);}.timeline{position:relative;padding-left:24px;}.timeline::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:2px;background:var(--c-border);}.timeline-item{position:relative;margin-bottom:14px;}.timeline-item::before{content:'';position:absolute;left:-20px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--c-primary);border:2px solid var(--c-card);}.timeline-time{font-size:0.78rem;color:var(--c-primary-deep);font-weight:600;margin-bottom:2px;}.timeline-content{font-size:0.85rem;padding:8px 12px;background:var(--c-card-alt);border-radius:8px;}.filter-chip{display:inline-block;padding:5px 12px;border-radius:16px;font-size:0.78rem;margin:0 4px 4px 0;cursor:pointer;transition:all var(--transition);background:var(--c-card-alt);color:var(--c-text-sub);border:1px solid transparent;}.filter-chip.active{background:var(--c-primary-deep);color:#fff;}.filter-chip:hover{background:var(--c-primary-light);}.chart-bar-container{display:flex;align-items:flex-end;gap:6px;height:120px;padding:10px 0;}.chart-bar{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(180deg,var(--c-primary),var(--c-primary-deep));transition:height 1s cubic-bezier(0.4,0,0.2,1);min-height:4px;position:relative;cursor:pointer;}.chart-bar:hover{opacity:0.8;}.chart-bar .bar-val{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:0.65rem;color:var(--c-text-sub);white-space:nowrap;}.chart-labels{display:flex;gap:6px;}.chart-labels span{flex:1;text-align:center;font-size:0.68rem;color:var(--c-text-sub);}</style></head><body><!-- 左侧导航台 --><div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div><nav class="sidebar" id="sidebar"><div class="sidebar-header"><h2>🏥 护士工作台</h2><p>蓝色护眼版 · 10大模块</p></div><div class="sidebar-nav" id="sidebarNav"><div class="sidebar-item active" onclick="switchModule('home',this)"><span class="s-icon">🏠</span><span>首页概览</span></div><div class="sidebar-item" onclick="switchModule('exam',this)"><span class="s-icon">📚</span><span>考研备考</span></div><div class="sidebar-item" onclick="switchModule('word',this)"><span class="s-icon">📖</span><span>考研单词</span></div><div class="sidebar-item" onclick="switchModule('quiz',this)"><span class="s-icon">✏️</span><span>考研题库</span></div><div class="sidebar-item" onclick="switchModule('bake',this)"><span class="s-icon">🧁</span><span>烘焙工坊</span></div><div class="sidebar-item" onclick="switchModule('finance',this)"><span class="s-icon">🏦</span><span>储蓄理财</span></div><div class="sidebar-item" onclick="switchModule('budget',this)"><span class="s-icon">💰</span><span>日常记账</span></div><div class="sidebar-item" onclick="switchModule('travel',this)"><span class="s-icon">✈️</span><span>旅行规划</span></div><div class="sidebar-item" onclick="switchModule('schedule',this)"><span class="s-icon">🕐</span><span>排班作息</span></div><div class="sidebar-item" onclick="switchModule('todo',this)"><span class="s-icon">📝</span><span>待办清单</span></div></div><div class="sidebar-footer"><button class="theme-toggle" onclick="toggleTheme()">🌙 夜间模式</button></div></nav><!-- 主区域 --><div class="main-area"><div class="topbar"><div style="display:flex;align-items:center;gap:10px;"><button class="menu-toggle" onclick="openSidebar()">☰</button><div><h1 id="pageTitle">首页概览</h1><div class="subtitle" id="topSubtitle">蓝色护眼版 · 加载中...</div></div></div><div class="topbar-right"><div class="date-badge" id="dateBadge">--</div></div></div><div class="main-content"><!-- ========== 首页 ========== --><div class="module-page active" id="page-home"><div class="card" style="background:linear-gradient(135deg,var(--c-primary),var(--c-primary-deep));color:#fff;border:none;"><div style="display:flex;justify-content:space-between;align-items:center;"><div><div style="font-size:1.1rem;font-weight:700;" id="homeDate">--</div><div style="font-size:0.78rem;opacity:0.85;margin-top:2px;" id="homeWeather">加载天气中...</div></div><div style="text-align:right;"><div style="font-size:2.2rem;font-weight:800;" id="countdownNum">--</div><div style="font-size:0.7rem;opacity:0.85;">距考研 · 2027.12.18</div></div></div></div><div class="card"><div class="card-title"><span class="icon">😊</span>今日心情</div><div id="moodSelector" style="display:flex;gap:8px;flex-wrap:wrap;"></div></div><div class="card"><div class="card-title"><span class="icon">📋</span>今日概览</div><div id="homeOverview"><div style="text-align:center;padding:10px;"><span class="loading-dot"></span><span class="loading-dot"></span><span class="loading-dot"></span></div></div></div><div class="card"><div class="card-title"><span class="icon">🔔</span>今日提醒</div><div id="homeRemind"></div></div></div><!-- ========== 考研备考模块 ========== --><div class="module-page" id="page-exam"><div class="card"><div class="card-title"><span class="icon">📚</span>考研备考中心</div><div class="card-subtitle">2027年暨南大学 · 非全日制护理专硕</div><div class="tabs"><div class="tab-btn active" onclick="switchTab('exam','exam-daily',this)">每日打卡</div><div class="tab-btn" onclick="switchTab('exam','exam-month',this)">月度任务</div><div class="tab-btn" onclick="switchTab('exam','exam-school',this)">院校专区</div><div class="tab-btn" onclick="switchTab('exam','exam-material',this)">资料管理</div><div class="tab-btn" onclick="switchTab('exam','exam-review',this)">月度复盘</div></div></div><div class="tab-content active" id="exam-daily"><div class="card"><div class="card-title"><span class="icon">✅</span>每日通用考研打卡</div><div id="dailyChecklist"></div><div style="margin-top:10px;"><div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--c-text-sub);margin-bottom:4px;"><span>今日完成度</span><span id="dailyRate">0%</span></div><div class="progress-bar"><div class="progress-fill" id="dailyProgress"></div></div></div></div></div><div class="tab-content" id="exam-month"><div class="card"><div class="card-title"><span class="icon">📅</span>2027年逐月周打卡任务</div><div class="month-grid" id="monthGrid"></div><div id="monthDetail"></div></div><div class="card"><div class="card-title"><span class="icon">📋</span>月末验收清单</div><div id="monthAccept"></div></div></div><div class="tab-content" id="exam-school"><div class="card"><div class="card-title"><span class="icon">🏫</span>暨南大学护理专硕报考信息</div><div class="info-row"><span class="label">院校</span><span class="value">暨南大学（211/双一流）</span></div><div class="info-row"><span class="label">学习方式</span><span class="value">非全日制</span></div><div class="info-row"><span class="label">专业代码</span><span class="value">105400 护理</span></div><div class="info-row"><span class="label">所属学院</span><span class="value">护理学院</span></div><div class="info-row"><span class="label">学制</span><span class="value">3年</span></div><div class="info-row"><span class="label">授课方式</span><span class="value">周末/集中授课</span></div></div><div class="card"><div class="card-title"><span class="icon">📝</span>考试科目与题型分值</div><div class="info-row"><span class="label">科目一</span><span class="value">101 思想政治理论（100分）</span></div><div class="info-row"><span class="label">科目二</span><span class="value">201 英语一（100分）</span></div><div class="info-row"><span class="label">科目三</span><span class="value">308 护理综合（300分）</span></div><div style="margin-top:10px;font-size:0.82rem;color:var(--c-text-sub);">308护理综合题型分布：</div><div class="info-row"><span class="label">单项选择题</span><span class="value">约120分（40%）</span></div><div class="info-row"><span class="label">多项选择题</span><span class="value">约60分（20%）</span></div><div class="info-row"><span class="label">名词解释</span><span class="value">约30分（10%）</span></div><div class="info-row"><span class="label">简答题</span><span class="value">约45分（15%）</span></div><div class="info-row"><span class="label">病例分析题</span><span class="value">约45分（15%）</span></div></div><div class="card"><div class="card-title"><span class="icon">📕</span>参考书目</div><div class="info-row"><span class="label">护理学导论</span><span class="value">李小妹·人卫第4版</span></div><div class="info-row"><span class="label">基础护理学</span><span class="value">李小寒·人卫第7版</span></div><div class="info-row"><span class="label">内科护理学</span><span class="value">尤黎明·人卫第7版</span></div><div class="info-row"><span class="label">外科护理学</span><span class="value">李乐之·人卫第7版</span></div><div class="info-row"><span class="label">英语一</span><span class="value">历年真题+大纲词汇</span></div><div class="info-row"><span class="label">政治</span><span class="value">肖秀荣全套/徐涛核心考案</span></div></div><div class="card"><div class="card-title"><span class="icon">🗓️</span>2027全年考研时间节点</div><div class="info-row"><span class="label">2026.09</span><span class="value">招生简章发布</span></div><div class="info-row"><span class="label">2026.09月下旬</span><span class="value">预报名（研招网）</span></div><div class="info-row"><span class="label">2026.10月</span><span class="value">正式报名</span></div><div class="info-row"><span class="label">2026.11月</span><span class="value">网上确认/现场确认</span></div><div class="info-row"><span class="label">2026.12月中旬</span><span class="value">打印准考证</span></div><div class="info-row"><span class="label">2026.12月底</span><span class="value">初试（预计12.26-27）</span></div><div class="info-row"><span class="label">2027.02中下旬</span><span class="value">初试成绩公布</span></div><div class="info-row"><span class="label">2027.03月</span><span class="value">国家线/校线公布</span></div><div class="info-row"><span class="label">2027.03-04月</span><span class="value">复试/调剂</span></div><div class="info-row"><span class="label">2027.06月</span><span class="value">录取通知书</span></div><div class="info-row"><span class="label">2027.09月</span><span class="value">入学报到</span></div></div><div class="card"><div class="card-title"><span class="icon">🎒</span>考场物品清单</div><div id="examKit"></div></div></div><div class="tab-content" id="exam-material"><div class="card"><div class="card-title"><span class="icon">📁</span>资料管理</div><div class="collapse-item" id="mat-1"><div class="collapse-head" onclick="toggleCollapse('mat-1')"><span style="font-size:0.88rem;font-weight:500;">护理综合题库索引</span><span class="collapse-arrow">▶</span></div><div class="collapse-body"><div style="padding:8px 0;font-size:0.82rem;"><div class="info-row"><span class="label">基础护理学</span><span class="value">第1-12章</span></div><div class="info-row"><span class="label">内科护理学</span><span class="value">呼吸/循环/消化/泌尿/血液/内分泌/风湿/神经</span></div><div class="info-row"><span class="label">外科护理学</span><span class="value">水电解质/休克/营养/损伤/感染/肿瘤/各系统</span></div><div class="info-row"><span class="label">护理学导论</span><span class="value">概念/理论/伦理/法律</span></div></div></div></div><div class="collapse-item" id="mat-2"><div class="collapse-head" onclick="toggleCollapse('mat-2')"><span style="font-size:0.88rem;font-weight:500;">英语一真题资料</span><span class="collapse-arrow">▶</span></div><div class="collapse-body"><div style="padding:8px 0;font-size:0.82rem;"><div class="info-row"><span class="label">历年真题</span><span class="value">2005-2026年</span></div><div class="info-row"><span class="label">阅读理解</span><span class="value">4篇×5题=40分</span></div><div class="info-row"><span class="label">新题型</span><span class="value">排序/小标题/七选五</span></div><div class="info-row"><span class="label">翻译</span><span class="value">英译汉15分</span></div><div class="info-row"><span class="label">写作</span><span class="value">小作文10分+大作文20分</span></div></div></div></div><div class="collapse-item" id="mat-3"><div class="collapse-head" onclick="toggleCollapse('mat-3')"><span style="font-size:0.88rem;font-weight:500;">政治刷题资料</span><span class="collapse-arrow">▶</span></div><div class="collapse-body"><div style="padding:8px 0;font-size:0.82rem;"><div class="info-row"><span class="label">马原</span><span class="value">24分</span></div><div class="info-row"><span class="label">毛中特</span><span class="value">30分</span></div><div class="info-row"><span class="label">史纲</span><span class="value">14分</span></div><div class="info-row"><span class="label">思修</span><span class="value">16分</span></div><div class="info-row"><span class="label">时政+世经</span><span class="value">16分</span></div></div></div></div><div class="collapse-item" id="mat-4"><div class="collapse-head" onclick="toggleCollapse('mat-4')"><span style="font-size:0.88rem;font-weight:500;">资料避坑指南</span><span class="collapse-arrow">▶</span></div><div class="collapse-body"><div style="padding:8px 0;font-size:0.82rem;line-height:1.8;">⚠️ 不要盲目收集资料，精刷一本胜过翻十本<br>⚠️ 护综重点抓内科+外科，占比超60%<br>⚠️ 英语真题至少刷3遍，第1遍逐句精读<br>⚠️ 政治不用太早开始，9月启动即可<br>⚠️ 暨大308偏临床应用，病例分析要重视<br>⚠️ 非全日制分数线参考A区国家线</div></div></div></div></div></div><div class="tab-content" id="exam-review"><div class="card"><div class="card-title"><span class="icon">📊</span>月度考研复盘记录</div><div class="card-subtitle">每月末填写，追踪备考进度</div><select id="reviewMonth" onchange="loadReview()"><option value="">选择月份...</option></select><div style="margin-top:10px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">本月完成率（%）</div><input type="number" id="reviewRate" placeholder="如 85" min="0" max="100"></div><div style="margin-top:10px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">薄弱点记录</div><textarea id="reviewWeak" placeholder="如：外科各论术后护理混淆、英语新题型排序不稳..."></textarea></div><div style="margin-top:10px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">下月改进方案</div><textarea id="reviewPlan" placeholder="如：外科按系统画思维导图、每天1篇新题型专项..."></textarea></div><div style="margin-top:10px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">本月心得/鼓励</div><textarea id="reviewNote" placeholder="给自己的话..."></textarea></div><button class="btn btn-primary" style="margin-top:12px;width:100%;" onclick="saveReview()">💾 保存复盘</button></div></div></div><!-- ========== 记单词模块 ========== --><div class="module-page" id="page-word"><div class="card"><div class="card-title"><span class="icon">📖</span>考研英语单词</div><div class="tabs"><div class="tab-btn active" onclick="switchTab('word','word-study',this)">今日背诵</div><div class="tab-btn" onclick="switchTab('word','word-stats',this)">进度统计</div><div class="tab-btn" onclick="switchTab('word','word-review',this)">遗忘复盘</div><div class="tab-btn" onclick="switchTab('word','word-settings',this)">设置</div></div></div><div class="tab-content active" id="word-study"><div class="card"><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--c-text-sub);margin-bottom:8px;"><span>今日进度</span><span id="wordProgress">0 / 0</span></div><div class="progress-bar"><div class="progress-fill" id="wordBar"></div></div></div><div class="card"><div class="word-card" id="wordCard" onclick="flipWord()"><div class="word" id="wordText">点击下方开始</div><div class="phonetic" id="wordPhonetic"></div><div class="meaning" id="wordMeaning"></div></div><div style="display:flex;gap:8px;"><button class="btn btn-outline" style="flex:1;" onclick="markWord('forgot')">😕 没记住</button><button class="btn btn-primary" style="flex:1;" onclick="markWord('known')">✅ 记住了</button></div></div></div><div class="tab-content" id="word-stats"><div class="card"><div class="card-title"><span class="icon">📈</span>背诵进度</div><div class="grid-2"><div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" id="totalLearned">0</div><div style="font-size:0.75rem;color:var(--c-text-sub);">累计已学</div></div><div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" id="totalMastered">0</div><div style="font-size:0.75rem;color:var(--c-text-sub);">已掌握</div></div><div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" id="totalForgot">0</div><div style="font-size:0.75rem;color:var(--c-text-sub);">待复习</div></div><div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" id="streakDays">0</div><div style="font-size:0.75rem;color:var(--c-text-sub);">连续天数</div></div></div><div style="margin-top:14px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:6px;">近7日学习曲线</div><canvas id="wordChart" height="140"></canvas></div></div></div><div class="tab-content" id="word-review"><div class="card"><div class="card-title"><span class="icon">🔁</span>遗忘词复盘清单</div><div class="card-subtitle">标记"没记住"的单词自动归档于此</div><div id="forgotList"></div></div></div><div class="tab-content" id="word-settings"><div class="card"><div class="card-title"><span class="icon">📊</span>词频筛选</div><div class="card-subtitle">按考研出现频率筛选背诵范围</div><div style="display:flex;gap:6px;margin-bottom:8px;"><span class="filter-chip active" onclick="setWordFreq('all',this)">全部（136词）</span><span class="filter-chip" onclick="setWordFreq('high',this)">★ 高频（50词）</span><span class="filter-chip" onclick="setWordFreq('mid',this)">◆ 中频（47词）</span><span class="filter-chip" onclick="setWordFreq('low',this)">○ 低频（39词）</span></div></div><div class="card"><div class="card-title"><span class="icon">⚙️</span>背诵设置</div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">每日新词数量</div><select id="setNewWords"><option>10</option><option selected>20</option><option>30</option><option>40</option></select><div style="font-size:0.82rem;color:var(--c-text-sub);margin:10px 0 4px;">每日复习数量</div><select id="setReviewWords"><option>20</option><option selected>40</option><option>60</option></select><div class="remind-bubble" style="margin-top:12px;"><span>💡</span><div>夜班模式下任务量自动下调至50%，减轻疲劳时段负担</div></div><div style="margin-top:12px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">作息联动提醒</div><div class="grid-2"><div><input type="text" id="remindMorning" placeholder="早起时间 07:00" value="07:00"></div><div><input type="text" id="remindNoon" placeholder="午休时间 13:00" value="13:00"></div></div><button class="btn btn-outline" style="margin-top:8px;width:100%;" onclick="saveWordSettings()">💾 保存设置</button></div></div></div></div><!-- ========== 题库模块 ========== --><div class="module-page" id="page-quiz"><div class="card"><div class="card-title"><span class="icon">✏️</span>考研题库</div><div class="tabs"><div class="tab-btn active" onclick="switchTab('quiz','quiz-cat',this)">分类题库</div><div class="tab-btn" onclick="switchTab('quiz','quiz-mode',this)">刷题模式</div><div class="tab-btn" onclick="switchTab('quiz','quiz-wrong',this)">错题本</div></div></div><div class="tab-content active" id="quiz-cat"><div class="card"><div class="card-title"><span class="icon">📂</span>题库分类</div><div id="quizCatList"></div></div></div><div class="tab-content" id="quiz-mode"><div class="card"><div class="card-title"><span class="icon">🎯</span>刷题模式选择</div><div class="bake-card" onclick="startQuizMode('chapter')" style="cursor:pointer;"><div class="bake-header"><div class="bake-name">📖 章节刷题</div><span class="tag tag-blue">基础</span></div></div><div class="bake-card" onclick="startQuizMode('timed')" style="cursor:pointer;"><div class="bake-header"><div class="bake-name">⏱️ 限时模考</div><span class="tag tag-orange">挑战</span></div></div><div class="bake-card" onclick="startQuizMode('fragment')" style="cursor:pointer;"><div class="bake-header"><div class="bake-name">🌙 夜班碎片化轻刷题</div><span class="tag tag-blue">碎片</span></div></div><div class="bake-card" onclick="startQuizMode('full')" style="cursor:pointer;"><div class="bake-header"><div class="bake-name">📋 休息日整套真题模考</div><span class="tag tag-orange">模考</span></div></div></div></div><div class="tab-content" id="quiz-wrong"><div class="card"><div class="card-title"><span class="icon">📕</span>错题本</div><div class="card-subtitle">自动归档，关联教材考点</div><div id="wrongList"></div></div></div><div id="quizPlayArea"></div></div><!-- ========== 烘焙模块 ========== --><div class="module-page" id="page-bake"><div class="card"><div class="card-title"><span class="icon">🧁</span>烘焙工坊 · 备考解压</div><div style="margin-bottom:10px;"><input type="text" id="bakeSearch" placeholder="🔍 搜索食谱名称或食材..." oninput="searchBake()" style="width:100%;"></div><div class="tabs"><div class="tab-btn active" onclick="switchTab('bake','bake-basic',this)">基础菜单</div><div class="tab-btn" onclick="switchTab('bake','bake-adv',this)">进阶菜单</div><div class="tab-btn" onclick="switchTab('bake','bake-shop',this)">采购清单</div><div class="tab-btn" onclick="switchTab('bake','bake-tools',this)">工具收纳</div></div></div><div class="tab-content active" id="bake-basic"><div id="bakeBasicList"></div></div><div class="tab-content" id="bake-adv"><div id="bakeAdvList"></div></div><div class="tab-content" id="bake-shop"><div class="card"><div class="card-title"><span class="icon">🛒</span>食材采购清单</div><div class="card-subtitle">常用烘焙食材一键勾选</div><div id="bakeShopList"></div></div></div><div class="tab-content" id="bake-tools"><div class="card"><div class="card-title"><span class="icon">🔧</span>工具收纳表</div><div class="card-subtitle">烘焙工具清单及收纳建议</div><div id="bakeToolsList"></div></div></div></div><!-- ========== 储蓄理财模块 ========== --><div class="module-page" id="page-finance"><div class="card"><div class="card-title"><span class="icon">🏦</span>储蓄理财规划</div><div class="tabs"><div class="tab-btn active" onclick="switchTab('finance','fin-goal',this)">学费储蓄</div><div class="tab-btn" onclick="switchTab('finance','fin-alloc',this)">理财配置</div><div class="tab-btn" onclick="switchTab('finance','fin-control',this)">收支风控</div></div></div><div class="tab-content active" id="fin-goal"><div class="card"><div class="card-title"><span class="icon">🎓</span>暨大学费专项储蓄</div><div class="card-subtitle">非全日制护理专硕学费8.4万 · 3年制 · 按月拆分强制储蓄</div><div class="grid-2"><div style="text-align:center;padding:14px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" id="totalTuition">¥84,000</div><div style="font-size:0.72rem;color:var(--c-text-sub);">学费总额</div></div><div style="text-align:center;padding:14px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" id="monthlySave">¥2,333</div><div style="font-size:0.72rem;color:var(--c-text-sub);">月均储蓄目标</div></div></div><div style="margin-top:14px;"><div style="display:flex;justify-content:space-between;font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;"><span>已储蓄进度</span><span id="saveRate">0%</span></div><div class="progress-bar"><div class="progress-fill" id="saveProgress"></div></div><div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--c-text-sub);margin-top:4px;"><span>已存: ¥<span id="savedAmount">0</span></span><span>剩余: ¥<span id="remainAmount">84,000</span></span></div></div><div style="margin-top:14px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">更新已储蓄金额</div><div style="display:flex;gap:8px;"><input type="number" id="newSaveAmount" placeholder="输入当前累计已存金额"><button class="btn btn-primary" onclick="updateSavings()">更新</button></div></div><div style="margin-top:14px;padding:12px;background:var(--c-card-alt);border-radius:10px;"><div style="font-weight:600;color:var(--c-text-blue);margin-bottom:8px;font-size:0.88rem;">📋 储蓄方案说明</div><div style="font-size:0.8rem;line-height:1.8;color:var(--c-text-sub);">
+          • 学费8.4万分3年6学期缴纳，平均每学期1.4万<br>
+          • 建议入学前预存第1学期学费1.4万<br>
+          • 每月强制储蓄≥2,333元（工资自动划扣）<br>
+          • 储蓄周期：2025.01起至2027.08入学前共32个月<br>
+          • 预留缓冲：目标存满9万（含杂费缓冲）
+        </div></div></div><div class="card"><div class="card-title"><span class="icon">📊</span>每月储蓄进度</div><div id="saveChart"></div></div></div><div class="tab-content" id="fin-alloc"><div class="card"><div class="card-title"><span class="icon">💼</span>低风险理财配置</div><div class="card-subtitle">护士薪资稳健理财方案 · 低风险优先</div><div class="info-row"><span class="label">货币基金/余额宝</span><span class="value">40% · 随存随取</span></div><div class="info-row"><span class="label">定期存款（1年期）</span><span class="value">30% · 利率约1.8%</span></div><div class="info-row"><span class="label">国债逆回购</span><span class="value">15% · 月末季末收益高</span></div><div class="info-row"><span class="label">银行理财R2级</span><span class="value">10% · 中低风险</span></div><div class="info-row"><span class="label">指数基金定投</span><span class="value">5% · 长期定投</span></div><div class="remind-bubble" style="margin-top:10px;"><span>⚠️</span><div style="font-size:0.8rem;">理财有风险，以上为低风险配置参考，不构成投资建议。护士收入稳定但不宜冒险，保本优先。</div></div></div><div class="card"><div class="card-title"><span class="icon">📈</span>基金定投推荐（参考）</div><div class="card-subtitle">低风险 · 适合护士长期定投 · 数据仅供学习参考</div><div id="fundRecommend"></div></div><div class="card"><div class="card-title"><span class="icon">💪</span>每日储蓄打卡</div><div class="card-subtitle">每天存一点，学费近一步</div><div id="dailySaveCheck"></div><div style="margin-top:10px;"><input type="number" id="todaySaveAmount" placeholder="今日储蓄金额（元）" style="width:100%;"><button class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="addDailySave()">💰 今日打卡</button></div><div style="margin-top:10px;font-size:0.82rem;color:var(--c-text-sub);">连续打卡 <b id="saveStreak">0</b> 天</div></div><div class="card"><div class="card-title"><span class="icon">🛡️</span>应急备用金规划</div><div class="info-row"><span class="label">建议额度</span><span class="value">3-6个月生活费</span></div><div class="info-row"><span class="label">参考金额</span><span class="value">¥15,000 - 30,000</span></div><div class="info-row"><span class="label">存放方式</span><span class="value">货币基金（随取）</span></div><div class="info-row"><span class="label">用途</span><span class="value">突发医疗/失业/意外</span></div><div class="info-row"><span class="label">补充</span><span class="value">护士夜班补贴单独存入</span></div></div><div class="card"><div class="card-title"><span class="icon">📐</span>每月储蓄比例方案</div><div class="card-subtitle">按护士月薪8,000-12,000估算</div><div class="info-row"><span class="label">月收入（估）</span><span class="value">¥10,000</span></div><div class="info-row"><span class="label">学费储蓄（23%）</span><span class="value">¥2,333</span></div><div class="info-row"><span class="label">应急备用（10%）</span><span class="value">¥1,000</span></div><div class="info-row"><span class="label">生活费（50%）</span><span class="value">¥5,000</span></div><div class="info-row"><span class="label">考研支出（7%）</span><span class="value">¥700</span></div><div class="info-row"><span class="label">灵活/娱乐（10%）</span><span class="value">¥1,000</span></div></div></div><div class="tab-content" id="fin-control"><div class="card"><div class="card-title"><span class="icon">📉</span>收支风控</div><div class="card-subtitle">护士薪资支出板块划分 · 数据统计</div><div id="financeChart"></div><div style="margin-top:14px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:6px;">本月支出占比</div><div id="financeBreakdown"></div></div><div class="remind-bubble" style="margin-top:10px;"><span>💡</span><div style="font-size:0.8rem;" id="financeTip">加载本月数据...</div></div></div></div></div><!-- ========== 日常记账模块 ========== --><div class="module-page" id="page-budget"><div class="card"><div class="card-title"><span class="icon">💰</span>收支记账</div><div class="grid-2"><div style="text-align:center;padding:14px;background:var(--c-card-alt);border-radius:12px;"><div style="font-size:0.72rem;color:var(--c-text-sub);">本月收入</div><div class="stat-num" id="monthIncome" style="color:var(--c-success);">¥0</div></div><div style="text-align:center;padding:14px;background:var(--c-card-alt);border-radius:12px;"><div style="font-size:0.72rem;color:var(--c-text-sub);">本月支出</div><div class="stat-num" id="monthExpense" style="color:var(--c-danger);">¥0</div></div></div><div style="text-align:center;margin-top:10px;padding:10px;background:var(--c-card-alt);border-radius:12px;"><div style="font-size:0.72rem;color:var(--c-text-sub);">本月结余</div><div class="stat-num" id="monthBalance">¥0</div></div><div id="budgetWarn" style="display:none;margin-top:10px;" class="remind-bubble"><span>⚠️</span><div style="font-size:0.8rem;" id="budgetWarnText"></div></div></div><div class="card"><div class="card-title"><span class="icon">🏷️</span>支出筛选</div><div id="budgetFilters"></div></div><div class="card"><div class="card-title"><span class="icon">➕</span>记一笔</div><div style="display:flex;gap:8px;margin-bottom:10px;"><button class="btn btn-primary" style="flex:1;" id="typeIncomeBtn" onclick="setBudgetType('income')">收入</button><button class="btn btn-outline" style="flex:1;" id="typeExpenseBtn" onclick="setBudgetType('expense')">支出</button></div><select id="budgetCategory"></select><input type="number" id="budgetAmount" placeholder="金额" style="margin-top:8px;"><input type="text" id="budgetNote" placeholder="备注（可选）" style="margin-top:8px;"><button class="btn btn-primary" style="margin-top:8px;width:100%;" onclick="addBudget()">💾 保存</button></div><div class="card"><div class="card-title"><span class="icon">📊</span>月度收支报表</div><div id="budgetReport"></div></div><div class="card"><div class="card-title"><span class="icon">📋</span>本月记录</div><div id="budgetList"></div></div><div class="card"><div class="card-title"><span class="icon">📲</span>导入账单模板</div><div class="card-subtitle">复制微信/支付宝账单到此处粘贴解析（手动）</div><textarea id="importText" placeholder="粘贴微信/支付宝账单文本，格式：&#10;2024-01-15  餐饮  -38.50  午餐外卖&#10;2024-01-15  交通  -6.00  地铁通勤&#10;2024-01-16  购物  -128.00  烘焙材料&#10;每行一条：日期 分类 金额 备注（空格分隔）" style="min-height:100px;"></textarea><button class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="importBills()">📥 解析导入</button></div></div><!-- ========== 旅行规划模块（合并旅游+行程） ========== --><div class="module-page" id="page-travel"><div class="card"><div class="card-title"><span class="icon">✈️</span>旅行规划</div><div class="card-subtitle">适配护士轮班调休 · 自动避开考研冲刺期 · 智能行程生成</div><div class="tabs"><div class="tab-btn active" onclick="switchTab('travel','travel-plan',this)">出游计划</div><div class="tab-btn" onclick="switchTab('travel','travel-itinerary',this)">智能行程</div><div class="tab-btn" onclick="switchTab('travel','travel-pack',this)">打包清单</div><div class="tab-btn" onclick="switchTab('travel','travel-emergency',this)">应急档案</div></div></div><div class="tab-content active" id="travel-plan"><div class="card"><div class="card-title"><span class="icon">🗓️</span>考研期避让提示</div><div class="remind-bubble"><span>🚫</span><div style="font-size:0.82rem;"><b>11月-12月为考研冲刺期</b>，不建议安排长途出游。短途周边游可安排在调休日，但须保证学习进度。</div></div><div class="remind-bubble"><span>✅</span><div style="font-size:0.82rem;"><b>推荐出游窗口</b>：1-2月寒假、5月、7-8月暑期、10月国庆（视排班）</div></div></div><div class="card"><div class="card-title"><span class="icon">📝</span>新建出游计划</div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">计划名称</div><input type="text" id="travelName" placeholder="如：五一厦门3日游"><div class="grid-2" style="margin-top:8px;"><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">类型</div><select id="travelType"><option value="short">短途（1-3天）</option><option value="long">长途（4天+）</option></select></div><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">天数</div><input type="number" id="travelDays" placeholder="天数" value="3" min="1"></div></div><div class="grid-2" style="margin-top:8px;"><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">出发日期</div><input type="date" id="travelDate"></div><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">预算（元）</div><input type="number" id="travelBudget" placeholder="如 3000"></div></div><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">交通方式</div><select id="travelTransport"><option>高铁</option><option>飞机</option><option>自驾</option><option>大巴</option><option>火车</option></select><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">住宿</div><select id="travelHotel"><option>经济型酒店</option><option>民宿</option><option>青旅</option><option>星级酒店</option><option>不住宿（当日往返）</option></select><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">景点动线/行程</div><textarea id="travelRoute" placeholder="如：Day1 鼓浪屿→Day2 环岛路→Day3 曾厝垵"></textarea><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">美食清单</div><textarea id="travelFood" placeholder="如：沙茶面、海蛎煎、花生汤..."></textarea><button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="addTravelPlan()">💾 保存计划</button></div><div class="card"><div class="card-title"><span class="icon">📋</span>已保存计划</div><div id="travelList"></div></div></div><div class="tab-content" id="travel-itinerary"><div class="card"><div class="card-title"><span class="icon">🤖</span>智能行程生成</div><div class="card-subtitle">选择目的地自动生成每日行程推荐</div><div style="margin-bottom:10px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">目的地</div><select id="smartDest" onchange="generateSmartItinerary()"><option value="">-- 选择目的地 --</option><option value="xiamen">厦门 · 鼓浪屿</option><option value="sanya">三亚 · 海岛度假</option><option value="chengdu">成都 · 美食之旅</option><option value="dali">大理 · 苍山洱海</option><option value="hangzhou">杭州 · 西湖江南</option><option value="xian">西安 · 古都文化</option><option value="chongqing">重庆 · 山城火锅</option><option value="qingdao">青岛 · 滨海啤酒</option><option value="guilin">桂林 · 山水甲天下</option><option value="shanghai">上海 · 都市风情</option><option value="beijing">北京 · 帝都人文</option><option value="kunming">昆明 · 春城花海</option></select></div><div id="smartItineraryResult"></div></div><div class="card"><div class="card-title"><span class="icon">📆</span>自定义每日行程</div><div class="card-subtitle">细化上下午行程 · 预留休息缓冲</div><div id="tripDailyPlan"></div><button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="addTripDay()">➕ 添加一天</button></div><div class="card"><div class="card-title"><span class="icon">💰</span>预算拆分（联动记账）</div><div class="card-subtitle">自动按类别拆分预算</div><div class="grid-2"><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">交通 ¥</div><input type="number" id="tripCostTransport" placeholder="如 1500"></div><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">住宿 ¥</div><input type="number" id="tripCostHotel" placeholder="如 1200"></div><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">餐饮 ¥</div><input type="number" id="tripCostFood" placeholder="如 800"></div><div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">门票 ¥</div><input type="number" id="tripCostTicket" placeholder="如 500"></div></div><div style="text-align:center;margin-top:10px;padding:8px;background:var(--c-card-alt);border-radius:8px;font-size:0.88rem;">合计预算: <b id="tripCostTotal" style="color:var(--c-primary-deep);">¥0</b></div></div><div class="card"><div class="card-title"><span class="icon">🕐</span>轮班空闲日期</div><div class="card-subtitle">导入排班表智能筛选可出行日期</div><div id="tripFreeDates"></div></div><button class="btn btn-primary" style="width:100%;margin-bottom:14px;" onclick="saveTrip()">💾 保存行程</button></div><div class="tab-content" id="travel-pack"><div class="card"><div class="card-title"><span class="icon">🎒</span>出行打包清单</div><div class="card-subtitle">勾选已打包物品</div><div id="travelPackList"></div></div></div><div class="tab-content" id="travel-emergency"><div class="card"><div class="card-title"><span class="icon">🆘</span>应急联系方式存档</div><div class="card-subtitle">出行前务必填写</div><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">紧急联系人（家人）</div><input type="text" id="emContact1" placeholder="姓名 + 电话"><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">同事/护士长</div><input type="text" id="emContact2" placeholder="姓名 + 电话"><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">目的地报警电话</div><input type="text" id="emPolice" placeholder="如 110/120"><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">保险信息</div><input type="text" id="emInsurance" placeholder="保险名称 + 报案电话"><div style="font-size:0.82rem;color:var(--c-text-sub);margin:8px 0 4px;">过敏史/既往史</div><textarea id="emMedical" placeholder="如：青霉素过敏、无慢性病"></textarea><button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="saveEmergency()">💾 保存应急档案</button><div class="remind-bubble" style="margin-top:10px;"><span>🔔</span><div style="font-size:0.8rem;"><b>调班提醒</b>：出行前至少提前1周与护士长沟通调班，确认夜班替换人选，确保排班无冲突。</div></div></div></div></div><!-- ========== 排班模块 ========== --><div class="module-page" id="page-schedule"><div class="card"><div class="card-title"><span class="icon">📥</span>本周排班录入</div><div class="card-subtitle">从小程序照着选，每周1分钟搞定 · 录入后全模块自动联动</div><div id="shiftInputArea"></div><button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="saveShifts()">💾 保存本周排班</button><button class="btn btn-outline" style="width:100%;margin-top:8px;" onclick="clearShifts()">🗑️ 清空重录</button></div><div class="card"><div class="card-title"><span class="icon">📅</span>排班日历视图</div><div id="shiftCalendar"></div><div id="todayShiftBanner" style="margin-top:12px;"></div></div><div class="card"><div class="card-title"><span class="icon">🕐</span>排班学习时间表</div><div class="card-subtitle">点击查看不同班次的学习安排 · 已根据今日排班自动切换</div><div style="display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap;"><button class="tab-btn active" onclick="switchSchedule('day',this)">☀️ 白班</button><button class="tab-btn" onclick="switchSchedule('night',this)">🌙 夜班</button><button class="tab-btn" onclick="switchSchedule('rest',this)">🛌 休息日</button></div><div id="scheduleContent"></div></div><div class="card"><div class="card-title"><span class="icon">💤</span>下夜班恢复与学习平衡</div><div id="nightRecovery"></div></div></div><!-- ========== Todo待办模块 ========== --><div class="module-page" id="page-todo"><div class="card"><div class="card-title"><span class="icon">📝</span>待办清单</div><div class="card-subtitle">工作 · 学习 · 生活一站式管理</div><div class="tabs"><div class="tab-btn active" onclick="switchTab('todo','todo-list',this)">待办列表</div><div class="tab-btn" onclick="switchTab('todo','todo-add',this)">添加任务</div></div></div><div class="tab-content active" id="todo-list"><div class="card"><div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap;" id="todoFilters"></div><div id="todoItems"></div></div></div><div class="tab-content" id="todo-add"><div class="card"><div class="card-title"><span class="icon">➕</span>新建待办</div><input type="text" id="todoTitle" placeholder="任务标题"><div style="margin-top:8px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">分类</div><select id="todoCategory"><option value="study">📚 考研学习</option><option value="work">💼 护理工作</option><option value="life">🏠 日常生活</option><option value="bake">🧁 烘焙计划</option><option value="travel">✈️ 出行准备</option><option value="finance">💰 理财记账</option><option value="other">📌 其他</option></select></div><div style="margin-top:8px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">优先级</div><div style="display:flex;gap:6px;"><span class="filter-chip" style="cursor:pointer;" onclick="setTodoPriority('high')">🔴 高</span><span class="filter-chip" style="cursor:pointer;" onclick="setTodoPriority('mid')">🟡 中</span><span class="filter-chip active" style="cursor:pointer;" onclick="setTodoPriority('low')">🟢 低</span></div></div><div style="margin-top:8px;"><div style="font-size:0.82rem;color:var(--c-text-sub);margin-bottom:4px;">截止日期</div><input type="date" id="todoDue"></div><textarea id="todoNote" placeholder="备注（可选）" style="margin-top:8px;"></textarea><button class="btn btn-primary" style="margin-top:10px;width:100%;" onclick="addTodo()">💾 添加任务</button></div></div></div></div><!-- /main-content --></div><!-- /main-area --><div class="toast" id="toast"></div><script>
+// ============ 数据存储 ============
+var Store = {
+  get: function(key, def) { try { var v = localStorage.getItem('nurse_'+key); return v ? JSON.parse(v) : def; } catch(e) { return def; } },
+  set: function(key, val) { try { localStorage.setItem('nurse_'+key, JSON.stringify(val)); } catch(e){} }
+};
+// ============ 主题 ============
+function toggleTheme() {
+  var html = document.documentElement;
+  var cur = html.getAttribute('data-theme');
+  var next = cur === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  Store.set('theme', next);
+  Store.set('themeManual', true);
+  document.querySelector('.theme-toggle').textContent = next === 'dark' ? '☀️ 日间模式' : '🌙 夜间模式';
+}
+(function initTheme(){
+  var t = Store.get('theme', 'light');
+  var manual = Store.get('themeManual', false);
+  if (!manual) {
+    var h = new Date().getHours();
+    if (h >= 22 || h < 6) t = 'dark';
+  }
+  if (t === 'dark') {
+    document.documentElement.setAttribute('data-theme','dark');
+    document.querySelector('.theme-toggle').textContent = '☀️ 日间模式';
+  }
+})();
+// ============ 导航 ============
+var moduleTitles = {home:'首页概览',exam:'考研备考',word:'考研单词',quiz:'考研题库',bake:'烘焙工坊',finance:'储蓄理财',budget:'日常记账',travel:'旅行规划',schedule:'排班作息',todo:'待办清单'};
+function switchModule(id, el) {
+  document.querySelectorAll('.module-page').forEach(function(p){ p.classList.remove('active'); });
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.sidebar-item').forEach(function(n){ n.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  else { var items = document.querySelectorAll('.sidebar-item'); items.forEach(function(n){ if(n.getAttribute('onclick').indexOf("'"+id+"'")>-1) n.classList.add('active'); }); }
+  document.getElementById('pageTitle').textContent = moduleTitles[id] || '';
+  window.scrollTo(0,0);
+  closeSidebar();
+  if (id === 'home') renderHome();
+  if (id === 'finance') renderFinance();
+  if (id === 'budget') renderBudget();
+  if (id === 'travel') renderTravel();
+  if (id === 'schedule') { renderShiftInput(); renderTodayShiftBanner(); }
+  if (id === 'todo') renderTodo();
+}
+function openSidebar() { document.getElementById('sidebar').classList.add('open'); document.getElementById('sidebarOverlay').classList.add('show'); }
+function closeSidebar() { document.getElementById('sidebar').classList.remove('open'); document.getElementById('sidebarOverlay').classList.remove('show'); }
+function switchTab(module, tabId, el) {
+  var parent = document.getElementById('page-'+module);
+  parent.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); });
+  if (el) el.classList.add('active');
+  parent.querySelectorAll('.tab-content').forEach(function(c){ c.classList.remove('active'); });
+  document.getElementById(tabId).classList.add('active');
+}
+function toggleCollapse(id) { document.getElementById(id).classList.toggle('open'); }
+function showToast(msg) { var t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(function(){ t.classList.remove('show'); }, 2000); }
+// ============ 日期 ============
+function initDate() {
+  var now = new Date(); var weeks = ['日','一','二','三','四','五','六'];
+  document.getElementById('dateBadge').textContent = (now.getMonth()+1)+'/'+now.getDate();
+  document.getElementById('topSubtitle').textContent = '蓝色护眼版 · 周'+weeks[now.getDay()];
+}
+initDate();
+// ============ 首页 ============
+var moodEmojis = ['😊 元气满满','😴 有点困','😤 干劲十足','😔 需要充电','🎉 超级开心','😰 焦虑中','🥰 幸福平静','💪 坚持奋斗'];
+var todayMood = '';
+var weatherData = {city:'加载中',temp:'--',desc:'--',icon:'☁️'};
+function renderHome() {
+  // 日期
+  var now = new Date(); var weeks = ['日','一','二','三','四','五','六'];
+  document.getElementById('homeDate').textContent = (now.getMonth()+1)+'月'+now.getDate()+'日 · 星期'+weeks[now.getDay()];
+  // 天气 (模拟数据+尝试获取)
+  updateWeather();
+  // 考研倒计时
+  var examDate = new Date(2027, 11, 18); // 2027.12.18
+  var diff = Math.ceil((examDate - now) / (1000*60*60*24));
+  document.getElementById('countdownNum').textContent = diff > 0 ? diff : '0';
+  // 心情
+  renderMood();
+  // 概览数据
+  var today = new Date().toDateString();
+  var daily = Store.get('dailyCheck', {}); var todayData = daily[today] || {};
+  var done = 0, total = 0; dailyCheckItems.forEach(function(it){ total++; if(todayData[it.id]) done++; });
+  var wordData = Store.get('wordData', {learned:[]});
+  var wrongQuiz = Store.get('wrongQuiz', []);
+  var budget = Store.get('budget', []);
+  var savings = Store.get('savings', {saved:0});
+  var month = new Date().getMonth(); var mIncome = 0, mExpense = 0;
+  budget.forEach(function(b){ if(new Date(b.date).getMonth()===month){ if(b.type==='income') mIncome+=b.amount; else mExpense+=b.amount; }});
+  var todayShift = getTodayShift();
+  var shiftMap = {day:'☀️ 白班',night:'🌙 夜班',rest:'🛌 休息',off:'❓ 未排'};
+  var html = '<div class="grid-2" style="margin-bottom:10px;">'
+    + '<div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num">'+done+'/'+total+'</div><div style="font-size:0.72rem;color:var(--c-text-sub);">今日打卡</div></div>'
+    + '<div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" style="font-size:1.3rem;">'+shiftMap[todayShift]+'</div><div style="font-size:0.72rem;color:var(--c-text-sub);">今日排班</div></div>'
+    + '<div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num">'+wordData.learned.length+'</div><div style="font-size:0.72rem;color:var(--c-text-sub);">累计单词</div></div>'
+    + '<div style="text-align:center;padding:12px;background:var(--c-card-alt);border-radius:12px;"><div class="stat-num" style="color:var(--c-success);">¥'+savings.saved+'</div><div style="font-size:0.72rem;color:var(--c-text-sub);">学费已存</div></div>'
+    + '</div>';
+  document.getElementById('homeOverview').innerHTML = html;
+  var reminds = [];
+  if (todayShift === 'night') { reminds.push('🌙 今日夜班，单词/刷题任务量已自动下调50%，间隙碎片化学习即可'); reminds.push('💤 下班后优先补眠，不强求高强度学习'); }
+  else if (todayShift === 'rest') { reminds.push('🛌 今日休息日，黄金复习时段！建议护综3h+英语2h+政治1h'); }
+  else if (todayShift === 'day') { reminds.push('☀️ 今日白班，下班后18:30-22:00为黄金学习时段'); }
+  else { reminds.push('❓ 今日排班未录入，点击排班模块录入后自动联动'); }
+  if (done < total) reminds.push('📌 今日还有 '+(total-done)+' 项打卡未完成');
+  if (wrongQuiz.length > 5) reminds.push('📕 错题本积压 '+wrongQuiz.length+' 题，建议复习');
+  var h = new Date().getHours();
+  if (h >= 6 && h < 9 && todayShift !== 'night') reminds.push('📖 早安！适合背诵英语单词');
+  if (h >= 12 && h < 14 && todayShift !== 'night') reminds.push('💤 午休时段，可碎片化轻刷题');
+  var curMonth = new Date().getMonth()+1;
+  if (curMonth === 11 || curMonth === 12) reminds.push('🚫 考研冲刺期，不建议安排旅游出游');
+  if (diff <= 30) reminds.push('⏰ 考研倒计时'+diff+'天！冲刺阶段全力备考！');
+  if (reminds.length === 0) reminds.push('🎉 今日任务全部完成，注意休息！');
+  document.getElementById('homeRemind').innerHTML = reminds.map(function(r){return '<div class="remind-bubble"><span>💡</span><div>'+r+'</div></div>';}).join('');
+}
+function renderMood() {
+  var saved = Store.get('todayMood', '');
+  todayMood = saved;
+  document.getElementById('moodSelector').innerHTML = moodEmojis.map(function(m){
+    return '<span class="filter-chip'+(m===saved?' active':'')+'" onclick="setMood(\''+m+'\')">'+m+'</span>';
+  }).join('');
+}
+function setMood(m) {
+  todayMood = m;
+  Store.set('todayMood', m);
+  renderMood();
+  showToast('今日心情：'+m);
+}
+function updateWeather() {
+  // 直接使用默认天气，避免API请求阻塞加载
+  weatherData = {city:'广州',temp:'32°C',desc:'多云',icon:'⛅'};
+  displayWeather();
+  // 异步尝试获取真实天气（不阻塞页面）
+  try {
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=23.13&longitude=113.26&current_weather=true&timezone=Asia/Shanghai')
+      .then(function(r){return r.json();})
+      .then(function(data){
+        var w = data.current_weather;
+        var code = w.weathercode;
+        var icons = {0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',51:'🌦️',61:'🌧️',80:'🌧️'};
+        weatherData = {city:'广州',temp:w.temperature+'°C',desc:getWeatherDesc(code),icon:icons[code]||'☁️'};
+        Store.set('weatherCache', {time:Date.now(), data:weatherData});
+        displayWeather();
+      })
+      .catch(function(){});
+  } catch(e) {}
+}
+function getWeatherDesc(code) {
+  var map = {0:'晴天',1:'大部晴',2:'多云',3:'阴天',45:'雾',51:'小雨',61:'中雨',80:'阵雨'};
+  return map[code] || '多云';
+}
+function displayWeather() {
+  var el = document.getElementById('homeWeather');
+  if (el) el.textContent = weatherData.icon+' '+weatherData.city+' · '+weatherData.temp+' · '+weatherData.desc;
+}
+// ============ 每日打卡（详细版） ============
+var dailyCheckItems = [
+  {id:'d1',text:'护理综合：内科呼吸系统精读+笔记（1h）',tag:'护综·内科'},
+  {id:'d2',text:'护理综合：外科水电解质平衡章节',tag:'护综·外科'},
+  {id:'d3',text:'英语：高频词汇50个+复习旧词30个',tag:'英语'},
+  {id:'d4',text:'英语：阅读真题1篇精读+逐句翻译',tag:'英语'},
+  {id:'d5',text:'政治：马原章节选择题20道',tag:'政治'},
+  {id:'d6',text:'今日错题回顾+笔记整理（30min）',tag:'复盘'},
+  {id:'d7',text:'护理综合：名词解释背诵5个',tag:'护综·背诵'},
+  {id:'d8',text:'英语：长难句分析3句',tag:'英语'}
+];
+function renderDailyCheck() {
+  var today = new Date().toDateString(); var daily = Store.get('dailyCheck', {});
+  if (!daily[today]) daily[today] = {};
+  var html = dailyCheckItems.map(function(it){ var done = daily[today][it.id]; var delayed = daily[today][it.id+'_delay'];
+    return '<div class="check-item'+(done?' done':'')+'" onclick="toggleDaily(\''+it.id+'\')"><div class="check-box"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div><div class="check-text">'+it.text+'</div><span class="check-tag tag-blue">'+it.tag+'</span>'+(delayed?'<span class="check-delay">延期</span>':'')+'</div>';
+  }).join('');
+  html += '<div style="margin-top:8px;font-size:0.78rem;color:var(--c-text-sub);">长按勾选框可标记延期</div>';
+  document.getElementById('dailyChecklist').innerHTML = html;
+  var done = 0; dailyCheckItems.forEach(function(it){ if(daily[today][it.id]) done++; });
+  var rate = Math.round(done/dailyCheckItems.length*100);
+  document.getElementById('dailyRate').textContent = rate+'%';
+  setTimeout(function(){ document.getElementById('dailyProgress').style.width = rate+'%'; }, 100);
+  Store.set('dailyCheck', daily);
+}
+function toggleDaily(id) {
+  var today = new Date().toDateString(); var daily = Store.get('dailyCheck', {});
+  if (!daily[today]) daily[today] = {};
+  daily[today][id] = !daily[today][id];
+  Store.set('dailyCheck', daily); renderDailyCheck();
+  if (daily[today][id]) showToast('✅ 打卡成功！');
+}
+// ============ 月度任务 ============
+var monthData = {1:{title:'1月·基础筑基',tasks:['护综：基础护理学第1-4章精读+笔记','英语：大纲词汇第1轮（List 1-10）','英语：长难句分析每日3句','政治：了解考纲，暂不启动','月测：基础护理学前4章自测']},2:{title:'2月·基础深化',tasks:['护综：基础护理学第5-8章','护综：内科护理学呼吸系统开始','英语：词汇List 11-20','英语：2005-2010年阅读真题精读','月测：基护+呼吸系统']},3:{title:'3月·内科推进',tasks:['护综：内科护理学循环/消化系统','英语：词汇List 21-30+复习','英语：阅读真题逐句精译练习','政治：马原开始预习（选做）','月测：内科两大系统']},4:{title:'4月·内科攻坚',tasks:['护综：内科护理学泌尿/血液/内分泌','护综：内科护理学风湿/神经系统','英语：词汇第2轮启动','英语：完形填空专项开始','月测：内科全部系统']},5:{title:'5月·外科启动',tasks:['护综：外科护理学总论（水电解质/休克/营养）','护综：外科各论开始（损伤/感染）','英语：阅读真题第2遍（2011-2015）','英语：新题型了解','月测：外科总论']},6:{title:'6月·外科深化',tasks:['护综：外科护理学各系统（普外/胸外）','护综：外科护理学（泌尿外/骨外）','英语：翻译专项启动','英语：词汇第2轮完成','月测：外科各系统']},7:{title:'7月·强化阶段开启',tasks:['护综：护理学导论精读','护综：内外科高频考点梳理','英语：写作素材积累','英语：阅读第3遍（限时训练）','政治：马原正式启动']},8:{title:'8月·强化深入',tasks:['护综：308真题第1遍（按章节）','护综：病例分析专项训练','英语：小作文模板整理','政治：毛中特+史纲','月测：全科模拟（第1套）']},9:{title:'9月·强化冲刺过渡',tasks:['护综：308真题第2遍（错题重做）','护综：名词解释/简答背诵','英语：大作文模板整理','英语：新题型+翻译强化','政治：思修+时政启动']},10:{title:'10月·报名+冲刺',tasks:['⭐ 研招网正式报名（暨大护理专硕）','护综：308真题第3遍+模拟卷','英语：近5年真题模考','政治：肖秀荣1000题','英语：作文每周2篇练习']},11:{title:'11月·确认+冲刺',tasks:['⭐ 网上确认/现场确认','护综：冲刺背诵手册反复','护综：每周1套全真模考','政治：肖八+背诵','英语：作文模板熟练默写']},12:{title:'12月·考前冲刺',tasks:['⭐ 打印准考证','⭐ 预计12.26-27初试','护综：高频考点速记','政治：肖四背诵（重中之重）','英语：保持手感，调整心态']}};
+var monthAcceptData = {1:['基护前4章笔记完成度','词汇List 1-10掌握','长难句分析能力'],2:['基护全部章节笔记','呼吸系统知识点梳理','2005-2010阅读精读'],3:['循环+消化系统掌握','词汇List 21-30','阅读精译能力提升'],4:['内科全部系统掌握','词汇第2轮启动','完形填空基础'],5:['外科总论掌握','外科各论启动','阅读第2遍进度'],6:['外科各系统掌握','翻译专项完成','词汇第2轮完成'],7:['导论精读完成','高频考点梳理','政治马原启动'],8:['308真题第1遍','病例分析能力','第1套模考成绩'],9:['308真题第2遍','名词解释背诵','英语作文模板'],10:['报名完成','308真题第3遍','肖1000题进度'],11:['确认完成','冲刺背诵进度','肖八背诵'],12:['准考证打印','高频考点速记','肖四背诵','考前心态调整']};
+var curMonth = 1;
+function renderMonthGrid() {
+  var html = ''; for (var i=1;i<=12;i++){ html += '<div class="month-btn'+(i===curMonth?' active':'')+'" onclick="selectMonth('+i+')">'+i+'月</div>'; }
+  document.getElementById('monthGrid').innerHTML = html; renderMonthDetail();
+}
+function selectMonth(m) { curMonth = m; renderMonthGrid(); }
+function renderMonthDetail() {
+  var d = monthData[curMonth]; var key = 'month2027_'+curMonth; var saved = Store.get(key, {});
+  var html = '<div style="font-weight:600;color:var(--c-text-blue);margin-bottom:10px;">'+d.title+'</div>';
+  d.tasks.forEach(function(t,i){ var id = 't'+i; var done = saved[id]; var delayed = saved[id+'_delay'];
+    html += '<div class="check-item'+(done?' done':'')+'" onclick="toggleMonthTask('+curMonth+',\''+id+'\')" oncontextmenu="toggleDelay('+curMonth+',\''+id+'\');return false;"><div class="check-box"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div><div class="check-text">'+t+'</div>'+(delayed?'<span class="check-delay">延期</span>':'')+'</div>';
+  });
+  document.getElementById('monthDetail').innerHTML = html;
+  var acc = monthAcceptData[curMonth] || [];
+  var html2 = '<div style="font-weight:600;color:var(--c-text-blue);margin-bottom:10px;">'+curMonth+'月验收清单</div>';
+  acc.forEach(function(a,i){ var id = 'a'+i; var done = saved[id];
+    html2 += '<div class="check-item'+(done?' done':'')+'" onclick="toggleMonthTask('+curMonth+',\''+id+'\')"><div class="check-box"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div><div class="check-text">'+a+'</div><span class="tag tag-orange">验收</span></div>';
+  });
+  document.getElementById('monthAccept').innerHTML = html2;
+}
+function toggleMonthTask(month, id) { var key = 'month2027_'+month; var saved = Store.get(key, {}); saved[id] = !saved[id]; Store.set(key, saved); renderMonthDetail(); if(saved[id]) showToast('✅ 完成！'); }
+function toggleDelay(month, id) { var key = 'month2027_'+month; var saved = Store.get(key, {}); saved[id+'_delay'] = !saved[id+'_delay']; Store.set(key, saved); renderMonthDetail(); showToast(saved[id+'_delay']?'已标记延期':'已取消延期'); }
+// ============ 考场物品 ============
+var examKitItems = ['身份证（原件）','准考证（多打印几份）','2B铅笔（2支以上）','0.5mm黑色签字笔（3支）','橡皮','小刀（拆密封袋用）','固体胶（封密封袋）','透明文具袋','手表（机械/石英，非电子）','口罩','水杯（透明）','纸巾','巧克力/饼干（中场补充）','雨伞/保暖衣物'];
+function renderExamKit() {
+  var saved = Store.get('examKit', {});
+  document.getElementById('examKit').innerHTML = examKitItems.map(function(it,i){ var id='k'+i; var done=saved[id];
+    return '<div class="check-item'+(done?' done':'')+'" onclick="toggleKit(\''+id+'\')"><div class="check-box"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div><div class="check-text">'+it+'</div></div>';
+  }).join('');
+}
+function toggleKit(id) { var saved = Store.get('examKit', {}); saved[id]=!saved[id]; Store.set('examKit', saved); renderExamKit(); }
+// ============ 月度复盘 ============
+function initReviewMonths() { var sel = document.getElementById('reviewMonth'); for (var i=1;i<=12;i++){ var opt=document.createElement('option'); opt.value=i; opt.textContent='2027年'+i+'月'; sel.appendChild(opt); } }
+function loadReview() { var m=document.getElementById('reviewMonth').value; if(!m) return; var d=Store.get('review_'+m,{}); document.getElementById('reviewRate').value=d.rate||''; document.getElementById('reviewWeak').value=d.weak||''; document.getElementById('reviewPlan').value=d.plan||''; document.getElementById('reviewNote').value=d.note||''; }
+function saveReview() { var m=document.getElementById('reviewMonth').value; if(!m){showToast('请先选择月份');return;} var d={rate:document.getElementById('reviewRate').value,weak:document.getElementById('reviewWeak').value,plan:document.getElementById('reviewPlan').value,note:document.getElementById('reviewNote').value}; Store.set('review_'+m,d); showToast('✅ 复盘已保存'); }
+// ============ 单词模块（高频/中频/低频） ============
+var wordBank = [
+  // 高频核心词（考研真题出现≥10次）★
+  {w:'abandon',ph:'/əˈbændən/',m:'v.放弃；抛弃',freq:'high'},
+  {w:'abstract',ph:'/ˈæbstrækt/',m:'a.抽象的 n.摘要',freq:'high'},
+  {w:'academic',ph:'/ˌækəˈdemɪk/',m:'a.学术的 n.学者',freq:'high'},
+  {w:'access',ph:'/ˈækses/',m:'n.通道；使用权 v.访问',freq:'high'},
+  {w:'accommodate',ph:'/əˈkɒmədeɪt/',m:'v.容纳；适应',freq:'high'},
+  {w:'accompany',ph:'/əˈkʌmpəni/',m:'v.陪伴；伴随',freq:'high'},
+  {w:'accomplish',ph:'/əˈkʌmplɪʃ/',m:'v.完成；实现',freq:'high'},
+  {w:'account',ph:'/əˈkaʊnt/',m:'n.账户；解释 v.说明',freq:'high'},
+  {w:'accumulate',ph:'/əˈkjuːmjəleɪt/',m:'v.积累',freq:'high'},
+  {w:'accurate',ph:'/ˈækjərət/',m:'a.精确的',freq:'high'},
+  {w:'acknowledge',ph:'/əkˈnɒlɪdʒ/',m:'v.承认；感谢',freq:'high'},
+  {w:'acquire',ph:'/əˈkwaɪər/',m:'v.获得；学到',freq:'high'},
+  {w:'adapt',ph:'/əˈdæpt/',m:'v.适应；改编',freq:'high'},
+  {w:'adequate',ph:'/ˈædɪkwət/',m:'a.足够的',freq:'high'},
+  {w:'adjust',ph:'/əˈdʒʌst/',m:'v.调整；适应',freq:'high'},
+  {w:'advocate',ph:'/ˈædvəkeɪt/',m:'v.提倡 n.倡导者',freq:'high'},
+  {w:'affect',ph:'/əˈfekt/',m:'v.影响；感动',freq:'high'},
+  {w:'alter',ph:'/ˈɔːltər/',m:'v.改变',freq:'high'},
+  {w:'analyze',ph:'/ˈænəlaɪz/',m:'v.分析',freq:'high'},
+  {w:'annual',ph:'/ˈænjuəl/',m:'a.年度的',freq:'high'},
+  {w:'anticipate',ph:'/ænˈtɪsɪpeɪt/',m:'v.预期',freq:'high'},
+  {w:'apparent',ph:'/əˈpærənt/',m:'a.明显的',freq:'high'},
+  {w:'approach',ph:'/əˈprəʊtʃ/',m:'v.接近 n.方法',freq:'high'},
+  {w:'appropriate',ph:'/əˈprəʊpriət/',m:'a.适当的',freq:'high'},
+  {w:'assess',ph:'/əˈses/',m:'v.评估',freq:'high'},
+  {w:'assign',ph:'/əˈsaɪn/',m:'v.分配；指派',freq:'high'},
+  {w:'assume',ph:'/əˈsjuːm/',m:'v.假设；承担',freq:'high'},
+  {w:'assure',ph:'/əˈʃʊər/',m:'v.保证',freq:'high'},
+  {w:'attach',ph:'/əˈtætʃ/',m:'v.附上；使依附',freq:'high'},
+  {w:'attain',ph:'/əˈteɪn/',m:'v.达到；获得',freq:'high'},
+  {w:'attribute',ph:'/əˈtrɪbjuːt/',m:'v.归因于 n.属性',freq:'high'},
+  {w:'available',ph:'/əˈveɪləbl/',m:'a.可获得的',freq:'high'},
+  {w:'aware',ph:'/əˈweər/',m:'a.意识到的',freq:'high'},
+  {w:'benefit',ph:'/ˈbenɪfɪt/',m:'n.利益 v.受益',freq:'high'},
+  {w:'capacity',ph:'/kəˈpæsəti/',m:'n.容量；能力',freq:'high'},
+  {w:'challenge',ph:'/ˈtʃælɪndʒ/',m:'n.挑战 v.质疑',freq:'high'},
+  {w:'circumstance',ph:'/ˈsɜːkəmstəns/',m:'n.情况；环境',freq:'high'},
+  {w:'claim',ph:'/kleɪm/',m:'v.声称；要求 n.索赔',freq:'high'},
+  {w:'commit',ph:'/kəˈmɪt/',m:'v.承诺；犯（罪）',freq:'high'},
+  {w:'compensate',ph:'/ˈkɒmpenseɪt/',m:'v.补偿',freq:'high'},
+  {w:'comprehensive',ph:'/ˌkɒmprɪˈhensɪv/',m:'a.综合的',freq:'high'},
+  {w:'concept',ph:'/ˈkɒnsept/',m:'n.概念',freq:'high'},
+  {w:'conduct',ph:'/kənˈdʌkt/',m:'v.实施；引导 n.行为',freq:'high'},
+  {w:'consequence',ph:'/ˈkɒnsɪkwəns/',m:'n.后果',freq:'high'},
+  {w:'constitute',ph:'/ˈkɒnstɪtjuːt/',m:'v.构成',freq:'high'},
+  {w:'consume',ph:'/kənˈsjuːm/',m:'v.消费；消耗',freq:'high'},
+  {w:'contribute',ph:'/kənˈtrɪbjuːt/',m:'v.贡献；促成',freq:'high'},
+  {w:'controversy',ph:'/ˈkɒntrəvɜːsi/',m:'n.争议',freq:'high'},
+  {w:'conventional',ph:'/kənˈvenʃənl/',m:'a.常规的',freq:'high'},
+  {w:'convince',ph:'/kənˈvɪns/',m:'v.使信服',freq:'high'},
+  {w:'critical',ph:'/ˈkrɪtɪkl/',m:'a.关键的；批判的',freq:'high'},
+  // 中频词（出现5-9次）
+  {w:'crucial',ph:'/ˈkruːʃl/',m:'a.至关重要的',freq:'mid'},
+  {w:'demonstrate',ph:'/ˈdemənstreɪt/',m:'v.证明；展示',freq:'mid'},
+  {w:'derive',ph:'/dɪˈraɪv/',m:'v.源于；获得',freq:'mid'},
+  {w:'diminish',ph:'/dɪˈmɪnɪʃ/',m:'v.减少',freq:'mid'},
+  {w:'discipline',ph:'/ˈdɪsəplɪn/',m:'n.纪律；学科',freq:'mid'},
+  {w:'discriminate',ph:'/dɪˈskrɪmɪneɪt/',m:'v.歧视；区分',freq:'mid'},
+  {w:'distinct',ph:'/dɪˈstɪŋkt/',m:'a.明显的；不同的',freq:'mid'},
+  {w:'domestic',ph:'/dəˈmestɪk/',m:'a.国内的；家庭的',freq:'mid'},
+  {w:'dominant',ph:'/ˈdɒmɪnənt/',m:'a.占主导的',freq:'mid'},
+  {w:'eliminate',ph:'/ɪˈlɪmɪneɪt/',m:'v.消除',freq:'mid'},
+  {w:'emerge',ph:'/iˈmɜːdʒ/',m:'v.出现',freq:'mid'},
+  {w:'emphasis',ph:'/ˈemfəsɪs/',m:'n.重点；强调',freq:'mid'},
+  {w:'enable',ph:'/ɪˈneɪbl/',m:'v.使能够',freq:'mid'},
+  {w:'enhance',ph:'/ɪnˈhɑːns/',m:'v.增强',freq:'mid'},
+  {w:'ensure',ph:'/ɪnˈʃʊər/',m:'v.确保',freq:'mid'},
+  {w:'essential',ph:'/ɪˈsenʃl/',m:'a.必要的',freq:'mid'},
+  {w:'establish',ph:'/ɪˈstæblɪʃ/',m:'v.建立',freq:'mid'},
+  {w:'evaluate',ph:'/ɪˈvæljueɪt/',m:'v.评估',freq:'mid'},
+  {w:'evident',ph:'/ˈevɪdənt/',m:'a.明显的',freq:'mid'},
+  {w:'exceed',ph:'/ɪkˈsiːd/',m:'v.超过',freq:'mid'},
+  {w:'exclude',ph:'/ɪkˈskluːd/',m:'v.排除',freq:'mid'},
+  {w:'exert',ph:'/ɪɡˈzɜːt/',m:'v.施加',freq:'mid'},
+  {w:'expand',ph:'/ɪkˈspænd/',m:'v.扩展',freq:'mid'},
+  {w:'explicit',ph:'/ɪkˈsplɪsɪt/',m:'a.明确的',freq:'mid'},
+  {w:'exploit',ph:'/ɪkˈsplɔɪt/',m:'v.利用；开发',freq:'mid'},
+  {w:'expose',ph:'/ɪkˈspəʊz/',m:'v.暴露',freq:'mid'},
+  {w:'external',ph:'/ɪkˈstɜːnl/',m:'a.外部的',freq:'mid'},
+  {w:'facilitate',ph:'/fəˈsɪlɪteɪt/',m:'v.促进',freq:'mid'},
+  {w:'fluctuate',ph:'/ˈflʌktʃueɪt/',m:'v.波动',freq:'mid'},
+  {w:'fundamental',ph:'/ˌfʌndəˈmentl/',m:'a.基本的',freq:'mid'},
+  {w:'generate',ph:'/ˈdʒenəreɪt/',m:'v.产生',freq:'mid'},
+  {w:'guarantee',ph:'/ˌɡærənˈtiː/',m:'v.保证 n.担保',freq:'mid'},
+  {w:'identify',ph:'/aɪˈdentɪfaɪ/',m:'v.识别',freq:'mid'},
+  {w:'illustrate',ph:'/ˈɪləstreɪt/',m:'v.说明；阐明',freq:'mid'},
+  {w:'implement',ph:'/ˈɪmplɪment/',m:'v.实施',freq:'mid'},
+  {w:'implication',ph:'/ˌɪmplɪˈkeɪʃn/',m:'n.含义；影响',freq:'mid'},
+  {w:'impose',ph:'/ɪmˈpəʊz/',m:'v.强加',freq:'mid'},
+  {w:'indicate',ph:'/ˈɪndɪkeɪt/',m:'v.表明',freq:'mid'},
+  {w:'inevitable',ph:'/ɪnˈevɪtəbl/',m:'a.不可避免的',freq:'mid'},
+  {w:'initiate',ph:'/ɪˈnɪʃieɪt/',m:'v.发起；开始',freq:'mid'},
+  {w:'innovation',ph:'/ˌɪnəˈveɪʃn/',m:'n.创新',freq:'mid'},
+  {w:'integrate',ph:'/ˈɪntɪɡreɪt/',m:'v.整合',freq:'mid'},
+  {w:'investigate',ph:'/ɪnˈvestɪɡeɪt/',m:'v.调查',freq:'mid'},
+  {w:'justify',ph:'/ˈdʒʌstɪfaɪ/',m:'v.证明…正当',freq:'mid'},
+  {w:'maintain',ph:'/meɪnˈteɪn/',m:'v.维持',freq:'mid'},
+  {w:'modify',ph:'/ˈmɒdɪfaɪ/',m:'v.修改',freq:'mid'},
+  {w:'monitor',ph:'/ˈmɒnɪtər/',m:'v.监测',freq:'mid'},
+  {w:'negotiate',ph:'/nɪˈɡəʊʃieɪt/',m:'v.谈判',freq:'mid'},
+  {w:'notion',ph:'/ˈnəʊʃn/',m:'n.概念',freq:'mid'},
+  // 低频词（出现1-4次）
+  {w:'obstacle',ph:'/ˈɒbstəkl/',m:'n.障碍',freq:'low'},
+  {w:'optimal',ph:'/ˈɒptɪməl/',m:'a.最佳的',freq:'low'},
+  {w:'overwhelm',ph:'/ˌəʊvəˈwelm/',m:'v.压倒',freq:'low'},
+  {w:'perceive',ph:'/pəˈsiːv/',m:'v.察觉',freq:'low'},
+  {w:'persist',ph:'/pəˈsɪst/',m:'v.坚持',freq:'low'},
+  {w:'phenomenon',ph:'/fəˈnɒmɪnən/',m:'n.现象',freq:'low'},
+  {w:'prescribe',ph:'/prɪˈskraɪb/',m:'v.开处方',freq:'low'},
+  {w:'prevalent',ph:'/ˈprevələnt/',m:'a.流行的',freq:'low'},
+  {w:'profound',ph:'/prəˈfaʊnd/',m:'a.深刻的',freq:'low'},
+  {w:'promote',ph:'/prəˈməʊt/',m:'v.促进',freq:'low'},
+  {w:'prospect',ph:'/ˈprɒspekt/',m:'n.前景',freq:'low'},
+  {w:'pursue',ph:'/pəˈsjuː/',m:'v.追求',freq:'low'},
+  {w:'rational',ph:'/ˈræʃənl/',m:'a.理性的',freq:'low'},
+  {w:'recover',ph:'/rɪˈkʌvər/',m:'v.恢复',freq:'low'},
+  {w:'reinforce',ph:'/ˌriːɪnˈfɔːs/',m:'v.加强',freq:'low'},
+  {w:'reluctant',ph:'/rɪˈlʌktənt/',m:'a.不情愿的',freq:'low'},
+  {w:'render',ph:'/ˈrendər/',m:'v.给予；致使',freq:'low'},
+  {w:'resolve',ph:'/rɪˈzɒlv/',m:'v.解决',freq:'low'},
+  {w:'restrict',ph:'/rɪˈstrɪkt/',m:'v.限制',freq:'low'},
+  {w:'reveal',ph:'/rɪˈviːl/',m:'v.揭示',freq:'low'},
+  {w:'scrutinize',ph:'/ˈskruːtənaɪz/',m:'v.仔细检查',freq:'low'},
+  {w:'significant',ph:'/sɪɡˈnɪfɪkənt/',m:'a.重要的',freq:'low'},
+  {w:'simulate',ph:'/ˈsɪmjuleɪt/',m:'v.模拟',freq:'low'},
+  {w:'sophisticated',ph:'/səˈfɪstɪkeɪtɪd/',m:'a.复杂的',freq:'low'},
+  {w:'stimulate',ph:'/ˈstɪmjuleɪt/',m:'v.刺激',freq:'low'},
+  {w:'subsequent',ph:'/ˈsʌbsɪkwənt/',m:'a.随后的',freq:'low'},
+  {w:'sufficient',ph:'/səˈfɪʃnt/',m:'a.充足的',freq:'low'},
+  {w:'sustain',ph:'/səˈsteɪn/',m:'v.维持',freq:'low'},
+  {w:'symptom',ph:'/ˈsɪmptəm/',m:'n.症状',freq:'low'},
+  {w:'target',ph:'/ˈtɑːɡɪt/',m:'n.目标 v.针对',freq:'low'},
+  {w:'tolerate',ph:'/ˈtɒləreɪt/',m:'v.容忍',freq:'low'},
+  {w:'transmit',ph:'/trænsˈmɪt/',m:'v.传播',freq:'low'},
+  {w:'trigger',ph:'/ˈtrɪɡər/',m:'v.触发',freq:'low'},
+  {w:'underlying',ph:'/ˌʌndəˈlaɪɪŋ/',m:'a.潜在的',freq:'low'},
+  {w:'utilize',ph:'/ˈjuːtəlaɪz/',m:'v.利用',freq:'low'},
+  {w:'valid',ph:'/ˈvælɪd/',m:'a.有效的',freq:'low'},
+  {w:'variable',ph:'/ˈveəriəbl/',m:'a.可变的 n.变量',freq:'low'},
+  {w:'violate',ph:'/ˈvaɪəleɪt/',m:'v.违反',freq:'low'},
+  {w:'vulnerable',ph:'/ˈvʌlnərəbl/',m:'a.脆弱的',freq:'low'},
+  {w:'yield',ph:'/jiːld/',m:'v.产出；屈服',freq:'low'}
+];
+var wordState = { idx:0, todayNew:0, todayReview:0, maxNew:20, maxReview:40, freqFilter:'all' };
+function initWord() {
+  var settings = Store.get('wordSettings', {newWords:20,reviewWords:40,remindMorning:'07:00',remindNoon:'13:00'});
+  wordState.maxNew = settings.newWords; wordState.maxReview = settings.reviewWords;
+  document.getElementById('setNewWords').value = settings.newWords; document.getElementById('setReviewWords').value = settings.reviewWords;
+  document.getElementById('remindMorning').value = settings.remindMorning; document.getElementById('remindNoon').value = settings.remindNoon;
+  var h = new Date().getHours();
+  var todayShift = getTodayShift();
+  // 夜班排班或深夜时段，任务量自动下调50%
+  if (todayShift === 'night' || h >= 22 || h < 6) { wordState.maxNew = Math.floor(wordState.maxNew*0.5); wordState.maxReview = Math.floor(wordState.maxReview*0.5); }
+  var wd = Store.get('wordData', {learned:[],mastered:[],forgot:[],date:'',dailyNew:0,dailyReview:0});
+  var today = new Date().toDateString();
+  if (wd.date !== today) { wd.dailyNew = 0; wd.dailyReview = 0; wd.date = today; Store.set('wordData', wd); }
+  wordState.todayNew = wd.dailyNew; wordState.todayReview = wd.dailyReview;
+  wordState.filteredBank = wordState.freqFilter === 'all' ? wordBank : wordBank.filter(function(w){return w.freq===wordState.freqFilter;});
+  wordState.idx = 0;
+  renderWordProgress(); loadNextWord(); renderWordStats(); renderForgotList();
+}
+function renderWordProgress() { var total = wordState.todayNew+wordState.todayReview; var max = wordState.maxNew+wordState.maxReview; document.getElementById('wordProgress').textContent = total+' / '+max; setTimeout(function(){ document.getElementById('wordBar').style.width = Math.min(100, total/max*100)+'%'; }, 100); }
+function loadNextWord() {
+  var bank = wordState.filteredBank || wordBank;
+  if (wordState.idx >= bank.length) { document.getElementById('wordText').textContent = '🎉 本轮词已学完！'; document.getElementById('wordPhonetic').textContent = ''; document.getElementById('wordMeaning').textContent = ''; return; }
+  var w = bank[wordState.idx];
+  document.getElementById('wordText').textContent = w.w;
+  document.getElementById('wordPhonetic').textContent = w.ph + (w.freq==='high'?' ★高频':w.freq==='mid'?' ◆中频':' ○低频');
+  document.getElementById('wordMeaning').textContent = w.m;
+  document.getElementById('wordCard').classList.remove('flipped');
+}
+function flipWord() { document.getElementById('wordCard').classList.toggle('flipped'); }
+function markWord(type) { var wd = Store.get('wordData', {learned:[],mastered:[],forgot:[],date:'',dailyNew:0,dailyReview:0}); var bank = wordState.filteredBank || wordBank; var curWord = bank[wordState.idx]; if (curWord && wd.learned.indexOf(curWord.w)===-1) { wd.learned.push(curWord.w); wd.dailyNew = (wd.dailyNew||0)+1; } if (type==='known') { if (wd.mastered.indexOf(curWord.w)===-1) wd.mastered.push(curWord.w); var fi = wd.forgot.indexOf(curWord.w); if (fi>-1) wd.forgot.splice(fi,1); } else { if (wd.forgot.indexOf(curWord.w)===-1) wd.forgot.push(curWord.w); } Store.set('wordData', wd); wordState.idx++; wordState.todayNew = wd.dailyNew; renderWordProgress(); loadNextWord(); renderWordStats(); renderForgotList(); }
+function renderWordStats() { var wd = Store.get('wordData', {learned:[],mastered:[],forgot:[]}); animateNum('totalLearned', wd.learned.length); animateNum('totalMastered', wd.mastered.length); animateNum('totalForgot', wd.forgot.length); var streak = Store.get('wordStreak', {count:0,date:''}); animateNum('streakDays', streak.count); drawWordChart(); }
+function animateNum(id, target) { var el = document.getElementById(id); if(!el) return; var cur = parseInt(el.textContent)||0; var step = Math.max(1, Math.ceil(Math.abs(target-cur)/20)); var timer = setInterval(function(){ if (cur<target){cur+=step; if(cur>target)cur=target;} else if (cur>target){cur-=step; if(cur<target)cur=target;} el.textContent = cur; if (cur===target) clearInterval(timer); }, 30); }
+function drawWordChart() { var canvas = document.getElementById('wordChart'); if(!canvas) return; var ctx = canvas.getContext('2d'); var w = canvas.width = canvas.offsetWidth; var h = canvas.height; ctx.clearRect(0,0,w,h); var data = Store.get('wordHistory', [3,5,8,6,12,15,10]); var max = Math.max.apply(null, data)||1; var barW = w/data.length*0.7; var gap = w/data.length*0.3; var isDark = document.documentElement.getAttribute('data-theme')==='dark'; for (var i=0;i<data.length;i++){ var barH = data[i]/max*(h-30); var x = i*(barW+gap)+gap/2; (function(idx, targetH, xPos){ setTimeout(function(){ var animH = 0; var t = setInterval(function(){ ctx.clearRect(xPos, 0, barW, h); animH += targetH/15; if (animH>targetH) animH = targetH; var grad = ctx.createLinearGradient(0, h-20-animH, 0, h-20); grad.addColorStop(0, isDark?'#5B9BD5':'#87CEEB'); grad.addColorStop(1, isDark?'#2E5C8A':'#4682B4'); ctx.fillStyle = grad; ctx.fillRect(xPos, h-20-animH, barW, animH); if (animH>=targetH) { clearInterval(t); ctx.fillStyle = isDark?'#7B9CB8':'#5D7A96'; ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(data[idx], xPos+barW/2, h-20-animH-4); } }, 20); }, idx*100); })(i, barH, x); } ctx.fillStyle = isDark?'#7B9CB8':'#5D7A96'; ctx.font = '9px sans-serif'; ctx.textAlign = 'center'; var days = ['一','二','三','四','五','六','日']; for (var d=0;d<7;d++){ ctx.fillText(days[d], d*(barW+gap)+gap/2+barW/2, h-6); } }
+function renderForgotList() { var wd = Store.get('wordData', {forgot:[]}); var list = wd.forgot; if (list.length===0) { document.getElementById('forgotList').innerHTML = '<div class="empty-hint">暂无遗忘词，继续保持！</div>'; return; } document.getElementById('forgotList').innerHTML = list.map(function(w){ var item = wordBank.find(function(x){return x.w===w;}); if(!item) return ''; return '<div class="check-item"><div class="check-box" style="background:var(--c-warn);border-color:var(--c-warn);"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div><div class="check-text"><b>'+item.w+'</b><span style="font-size:0.78rem;color:var(--c-text-sub);">'+item.ph+'</span> '+(item.freq==='high'?'<span class="tag tag-orange">高频</span>':item.freq==='mid'?'<span class="tag tag-blue">中频</span>':'')+'<br><span style="font-size:0.82rem;">'+item.m+'</span></div></div>'; }).join(''); }
+function setWordFreq(freq, el) {
+  wordState.freqFilter = freq;
+  if (el) { el.parentNode.querySelectorAll('.filter-chip').forEach(function(c){c.classList.remove('active');}); el.classList.add('active'); }
+  wordState.filteredBank = freq === 'all' ? wordBank : wordBank.filter(function(w){return w.freq===freq;});
+  wordState.idx = 0;
+  renderWordProgress(); loadNextWord();
+  showToast('已切换到'+(freq==='all'?'全部':freq==='high'?'高频':freq==='mid'?'中频':'低频')+'词汇');
+}
+function saveWordSettings() { var s = {newWords:parseInt(document.getElementById('setNewWords').value), reviewWords:parseInt(document.getElementById('setReviewWords').value), remindMorning:document.getElementById('remindMorning').value, remindNoon:document.getElementById('remindNoon').value}; Store.set('wordSettings', s); wordState.maxNew = s.newWords; wordState.maxReview = s.reviewWords; renderWordProgress(); showToast('✅ 设置已保存'); }
+// ============ 题库 ============
+var quizBank = [
+  // --- 护理综合·单选 ---
+  {cat:'护理综合·单选',q:'患者输血时发生溶血反应，首要处理措施是？',opts:['立即停止输血','减慢输血速度','静脉注射地塞米松','报告医生后处理'],ans:0,point:'基础护理学·静脉输血'},
+  {cat:'护理综合·单选',q:'急性心肌梗死最早出现的心电图改变是？',opts:['病理性Q波','ST段抬高','T波倒置','ST段压低'],ans:1,point:'内科护理学·循环系统'},
+  {cat:'护理综合·单选',q:'甲亢术后最危险的并发症是？',opts:['出血窒息','手足抽搐','甲状腺危象','声音嘶哑'],ans:0,point:'外科护理学·甲状腺'},
+  {cat:'护理综合·单选',q:'麻醉前禁食最主要的目的是？',opts:['防止呕吐误吸','减少胃肠道负担','便于手术操作','预防术后腹胀'],ans:0,point:'外科护理学·麻醉'},
+  {cat:'护理综合·单选',q:'慢性肾衰竭最早出现的症状是？',opts:['厌食恶心','皮肤瘙痒','贫血出血','水电解质紊乱'],ans:0,point:'内科护理学·泌尿系统'},
+  {cat:'护理综合·单选',q:'休克早期血压变化的特点是？',opts:['血压明显下降','血压正常或稍高，脉压减小','血压升高','血压不变'],ans:1,point:'外科护理学·休克'},
+  {cat:'护理综合·单选',q:'颅内压增高的典型"三主征"是？',opts:['头痛、呕吐、视神经乳头水肿','头痛、恶心、视力模糊','头晕、呕吐、瞳孔散大','头痛、意识障碍、血压升高'],ans:0,point:'外科护理学·颅内压增高'},
+  {cat:'护理综合·单选',q:'关于糖尿病患者的饮食护理，错误的是？',opts:['定时定量进餐','严格限制碳水化合物的摄入','多食富含纤维素的食物','限制饮酒'],ans:1,point:'内科护理学·内分泌系统'},
+  {cat:'护理综合·单选',q:'心绞痛发作时，首选药物及给药途径是？',opts:['硝酸甘油口服','硝酸甘油舌下含服','硝苯地平口服','阿司匹林口服'],ans:1,point:'内科护理学·循环系统'},
+  {cat:'护理综合·单选',q:'骨折的专有体征不包括？',opts:['畸形','异常活动','骨擦音/骨擦感','疼痛'],ans:3,point:'外科护理学·骨科'},
+  {cat:'护理综合·单选',q:'进行无菌操作时，操作者应距离无菌区至少？',opts:['10cm','20cm','30cm','40cm'],ans:1,point:'基础护理学·无菌技术'},
+  {cat:'护理综合·单选',q:'急性胰腺炎患者禁食的主要目的是？',opts:['减轻腹胀','减少胰液分泌','预防感染','降低血糖'],ans:1,point:'内科护理学·消化系统'},
+  {cat:'护理综合·单选',q:'全麻术后未清醒患者，应采取的卧位是？',opts:['去枕平卧头偏一侧','半卧位','侧卧位','俯卧位'],ans:0,point:'外科护理学·麻醉'},
+  {cat:'护理综合·单选',q:'肝硬化失代偿期最突出的临床表现是？',opts:['肝掌','蜘蛛痣','腹水','脾大'],ans:2,point:'内科护理学·消化系统'},
+  {cat:'护理综合·单选',q:'颅脑损伤患者观察瞳孔变化，双侧瞳孔散大提示？',opts:['颅内压增高','脑疝晚期','动眼神经损伤','药物中毒'],ans:1,point:'外科护理学·颅脑损伤'},
+  // --- 护理综合·多选 ---
+  {cat:'护理综合·多选',q:'下列属于医院感染的是？（多选）',opts:['入院48小时后感染','术中切口感染','入院时已潜伏感染','产后生殖道感染'],ans:[0,1,3],point:'基础护理学·医院感染'},
+  {cat:'护理综合·多选',q:'心搏骤停的临床表现包括？（多选）',opts:['意识突然丧失','大动脉搏动消失','呼吸停止','瞳孔缩小'],ans:[0,1,2],point:'内科护理学·急救'},
+  {cat:'护理综合·多选',q:'预防压疮的护理措施包括？（多选）',opts:['定时翻身','使用气垫床','按摩骨隆突处','保持皮肤清洁干燥'],ans:[0,1,3],point:'基础护理学·卧位与安全'},
+  {cat:'护理综合·多选',q:'低钾血症的临床表现包括？（多选）',opts:['肌无力','腹胀','心律失常','T波高尖'],ans:[0,1,2],point:'外科护理学·水电解质平衡'},
+  {cat:'护理综合·多选',q:'下列属于休克晚期表现的是？（多选）',opts:['DIC','多器官功能障碍','血压下降','少尿'],ans:[0,1,2,3],point:'外科护理学·休克'},
+  // --- 护理综合·名词解释 ---
+  {cat:'护理综合·名词解释',q:'名词解释：压疮',opts:['（填空作答）'],ans:-1,point:'基础护理学·卧位与安全',answer:'压疮是指身体局部长期受压，血液循环障碍，局部组织持续缺血、缺氧、营养不良而致的软组织溃烂和坏死。'},
+  {cat:'护理综合·名词解释',q:'名词解释：休克',opts:['（填空作答）'],ans:-1,point:'外科护理学·休克',answer:'休克是机体受到强烈致病因素侵袭后，有效循环血量锐减，组织灌注不足，细胞代谢紊乱和功能受损的病理过程。'},
+  {cat:'护理综合·名词解释',q:'名词解释：医院感染',opts:['（填空作答）'],ans:-1,point:'基础护理学·医院感染',answer:'医院感染是指住院患者在医院内获得的感染，包括住院期间发生的感染和在医院内获得、出院后发生的感染。'},
+  // --- 护理综合·简答 ---
+  {cat:'护理综合·简答',q:'简述静脉输液发热反应的原因及处理。',opts:['（简答作答）'],ans:-1,point:'基础护理学·静脉输液',answer:'原因：输入致热物质。处理：①立即减慢或停止输液，通知医生；②对高热者物理降温；③遵医嘱给予抗过敏药物；④保留剩余药液和输液器送检。'},
+  {cat:'护理综合·简答',q:'简述急性左心衰的急救护理要点。',opts:['（简答作答）'],ans:-1,point:'内科护理学·循环系统',answer:'①立即端坐位双腿下垂；②高流量吸氧（6-8L/min），乙醇湿化；③建立静脉通路，遵医嘱给予吗啡、利尿剂、血管扩张剂；④心电监护，监测生命体征；⑤心理护理，安抚患者。'},
+  {cat:'护理综合·简答',q:'简述糖尿病患者低血糖的处理措施。',opts:['（简答作答）'],ans:-1,point:'内科护理学·内分泌系统',answer:'①清醒者：立即口服15-20g糖类食物（糖水、糖果、饼干等）；②15分钟后复测血糖，如仍低继续补充；③昏迷者：立即静脉推注50%葡萄糖40-60ml；④查找原因，调整用药。'},
+  // --- 护理综合·病例分析 ---
+  {cat:'护理综合·病例分析',q:'患者男，60岁，突发胸骨后压榨性疼痛2小时，大汗淋漓。BP 90/60mmHg，心率110次/分，心电图V1-V4导联ST段弓背向上抬高。请回答：1）最可能诊断；2）首要护理措施；3）溶栓禁忌症（至少3条）。',opts:['（病例分析作答）'],ans:-1,point:'内科护理学·循环系统（高频考点）',answer:'1）急性前壁心肌梗死。2）立即卧床休息、吸氧、心电监护、建立静脉通路、遵医嘱予吗啡止痛、嚼服阿司匹林+氯吡格雷、准备溶栓或PCI。3）禁忌症：近期活动性出血、近期手术或创伤、出血倾向、严重高血压、近期脑卒中史、妊娠。'},
+  // --- 暨大308真题 ---
+  {cat:'暨大308真题',q:'（2023暨大308）关于无菌技术操作原则，错误的是？',opts:['无菌区疑有污染应更换','一份无菌物品仅供一人使用','无菌物品取出未用可放回','无菌操作前30分钟通风'],ans:2,point:'基础护理学·无菌技术（院校高频）'},
+  {cat:'暨大308真题',q:'（2022暨大308）肺癌患者术后护理，下列正确的是？',opts:['鼓励深呼吸咳嗽','患侧卧位限制活动','限制补液量防止肺水肿','疼痛时忍耐不用药'],ans:0,point:'外科护理学·胸部手术（院校高频）'},
+  {cat:'暨大308真题',q:'（2021暨大308）急性阑尾炎最典型的症状是？',opts:['转移性右下腹痛','恶心呕吐','发热','腹泻'],ans:0,point:'外科护理学·腹部疾病'},
+  {cat:'暨大308真题',q:'（2020暨大308）关于Braden评分，以下说法正确的是？',opts:['分值越高风险越大','评分≤12分为高危','仅适用于ICU患者','无需动态评估'],ans:1,point:'基础护理学·压疮评估'},
+  // --- 政治题库 ---
+  {cat:'政治·马原',q:'马克思主义最根本的世界观和方法论是？',opts:['辩证唯物主义和历史唯物主义','唯物主义','辩证法','历史唯物主义'],ans:0,point:'马原·绪论'},
+  {cat:'政治·马原',q:'物质的唯一特性是？',opts:['运动','客观实在性','可知性','广延性'],ans:1,point:'马原·唯物论'},
+  {cat:'政治·马原',q:'矛盾问题的精髓是？',opts:['矛盾的同一性和斗争性','矛盾的普遍性和特殊性','主要矛盾和次要矛盾','内因和外因'],ans:1,point:'马原·辩证法'},
+  {cat:'政治·马原',q:'实践是检验真理的唯一标准，这是因为？',opts:['实践具有直接现实性','实践具有普遍性','实践具有社会历史性','实践具有主观能动性'],ans:0,point:'马原·认识论'},
+  {cat:'政治·马原',q:'商品的二因素是？',opts:['使用价值和交换价值','使用价值和价值','价值和交换价值','价值和价格'],ans:1,point:'马原·政治经济学'},
+  {cat:'政治·毛中特',q:'毛泽东思想活的灵魂是？',opts:['实事求是、群众路线、独立自主','统一战线、武装斗争、党的建设','理论联系实际、密切联系群众、批评与自我批评','一切从实际出发、实事求是'],ans:0,point:'毛中特·毛泽东思想'},
+  {cat:'政治·毛中特',q:'新时代我国社会主要矛盾是？',opts:['人民日益增长的物质文化需要同落后生产之间的矛盾','人民日益增长的美好生活需要和不平衡不充分的发展之间的矛盾','经济发展与环境保护之间的矛盾','城乡发展不平衡的矛盾'],ans:1,point:'毛中特·新时代'},
+  {cat:'政治·史纲',q:'中国近代史上第一个不平等条约是？',opts:['《北京条约》','《南京条约》','《马关条约》','《辛丑条约》'],ans:1,point:'史纲·鸦片战争'},
+  {cat:'政治·史纲',q:'标志着中国共产党独立领导革命战争的开端是？',opts:['南昌起义','秋收起义','广州起义','遵义会议'],ans:0,point:'史纲·土地革命'},
+  {cat:'政治·思修',q:'社会主义核心价值体系的灵魂是？',opts:['马克思主义指导思想','中国特色社会主义共同理想','民族精神和时代精神','社会主义荣辱观'],ans:0,point:'思修·核心价值观'},
+  // --- 英语题库 ---
+  {cat:'英语·词汇',q:'The doctor advised him to ___ smoking immediately.',opts:['give up','give in','give off','give away'],ans:0,point:'考研英语·动词短语'},
+  {cat:'英语·词汇',q:'The patient showed ___ improvement after the treatment.',opts:['considerable','considerate','considered','considering'],ans:0,point:'考研英语·形近词辨析'},
+  {cat:'英语·语法',q:'It was in the hospital ___ she met her future husband.',opts:['where','that','which','when'],ans:1,point:'考研英语·强调句'},
+  {cat:'英语·语法',q:'Hardly ___ the hospital when the emergency call came.',opts:['had she left','she had left','she left','did she leave'],ans:0,point:'考研英语·倒装句'},
+  {cat:'英语·阅读',q:'（真题）What is the main idea of the passage about nursing shortage?',opts:['The causes of nursing shortage','The impact of nursing shortage on healthcare','Solutions to the nursing shortage','The history of nursing profession'],ans:1,point:'考研英语·主旨题'},
+  {cat:'英语·阅读',q:'（真题）The word "mitigate" in paragraph 3 is closest in meaning to?',opts:['worsen','alleviate','maintain','ignore'],ans:1,point:'考研英语·词义猜测'},
+  {cat:'英语·完形',q:'Nurses play a(n) ___ role in patient care and recovery.',opts:['essential','optional','minor','temporary'],ans:0,point:'考研英语·完形填空'},
+  {cat:'英语·完形',q:'The research ___ that adequate nurse staffing reduces mortality rates.',opts:['indicates','indication','indicative','indicator'],ans:0,point:'考研英语·词性判断'},
+  {cat:'英语·翻译',q:'（翻译练习）The nurse-patient relationship is fundamental to quality care.',opts:['（输入翻译）'],ans:-1,point:'考研英语·英译汉',answer:'护患关系是优质护理的基础。'},
+  {cat:'英语·写作',q:'（写作模板）请写出护理考研英语大作文开头段（描述图表）。',opts:['（写作练习）'],ans:-1,point:'考研英语·图表作文',answer:'As is vividly shown in the chart/graph, the number of ... has increased/decreased dramatically from ... to ... over the past ... years. This trend reflects a significant change in ...'}
+];
+var quizCats = ['全部','护理综合·单选','护理综合·多选','护理综合·名词解释','护理综合·简答','护理综合·病例分析','暨大308真题','政治·马原','政治·毛中特','政治·史纲','政治·思修','英语·词汇','英语·语法','英语·阅读','英语·完形','英语·翻译','英语·写作'];
+var quizState = { cat:'全部', mode:'', idx:0 };
+function renderQuizCat() { document.getElementById('quizCatList').innerHTML = quizCats.map(function(c){ var count = c==='全部'?quizBank.length:quizBank.filter(function(q){return q.cat===c;}).length; return '<div class="bake-card" onclick="selectQuizCat(\''+c+'\')" style="cursor:pointer;"><div class="bake-header"><div class="bake-name">'+c+'</div><span class="tag tag-blue">'+count+'题</span></div></div>'; }).join(''); }
+function selectQuizCat(cat) { quizState.cat = cat; quizState.mode = 'chapter'; startQuiz(); }
+function startQuizMode(mode) { quizState.mode = mode; quizState.cat = '全部'; if (mode==='fragment') { quizState.cat='护理综合·单选'; showToast('🌙 夜班碎片化模式：每次5题轻量刷'); } else if (mode==='full') { quizState.cat='暨大308真题'; showToast('📋 休息日模考模式：全套真题计时'); } else if (mode==='timed') { showToast('⏱️ 限时模考：30分钟'); } startQuiz(); }
+function startQuiz() { var list = quizBank.filter(function(q){ return quizState.cat==='全部'||q.cat===quizState.cat; }); if (quizState.mode==='fragment') list = list.slice(0,5); if (list.length===0) { document.getElementById('quizPlayArea').innerHTML = '<div class="card"><div class="empty-hint">该分类暂无题目</div></div>'; return; } quizState.list = list; quizState.idx = 0; quizState.correct = 0; renderQuizQuestion(); }
+function renderQuizQuestion() { var q = quizState.list[quizState.idx]; if (!q) { renderQuizResult(); return; } var isMulti = Array.isArray(q.ans); var isText = q.ans === -1; var html = '<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span class="tag tag-blue">'+q.cat+'</span><span style="font-size:0.78rem;color:var(--c-text-sub);">'+(quizState.idx+1)+'/'+quizState.list.length+'</span></div><div style="font-size:0.92rem;font-weight:600;color:var(--c-text-blue);margin-bottom:12px;">'+q.q+'</div>'; if (isText) { html += '<textarea id="textAnswer" placeholder="请输入你的作答..." style="min-height:100px;"></textarea><div id="refAnswer" style="display:none;margin-top:10px;padding:10px;background:var(--c-card-alt);border-radius:8px;font-size:0.82rem;"><b>参考答案：</b><br>'+q.answer+'</div><button class="btn btn-outline" style="margin-top:8px;width:100%;" onclick="showRefAnswer()">查看参考答案</button><button class="btn btn-primary" style="margin-top:8px;width:100%;" onclick="nextQuiz(false)">下一题</button>'; } else { html += q.opts.map(function(o,i){ return '<div class="quiz-option" onclick="selectQuizOpt(this,'+i+','+(isMulti?'true':'false')+')"><span class="opt-label">'+String.fromCharCode(65+i)+'.</span><span>'+o+'</span></div>'; }).join(''); if (isMulti) html += '<div style="font-size:0.75rem;color:var(--c-text-sub);margin:6px 0;">提示：多选题选完后点击确认</div>'; html += '<button class="btn btn-primary" style="margin-top:8px;width:100%;display:none;" id="quizConfirm" onclick="confirmQuiz('+isMulti+')">确认</button>'; } html += '<div style="margin-top:10px;font-size:0.75rem;color:var(--c-primary-deep);">📍 关联考点：'+q.point+'</div></div>'; document.getElementById('quizPlayArea').innerHTML = html; var card = document.getElementById('quizPlayArea').firstChild; card.style.opacity='0'; setTimeout(function(){ card.style.transition='opacity 0.3s'; card.style.opacity='1'; }, 50); }
+var selectedOpts = [];
+function selectQuizOpt(el, idx, isMulti) { if (el.parentNode.querySelector('.correct')||el.parentNode.querySelector('.wrong')) return; if (isMulti) { if (el.classList.contains('selected')) { el.classList.remove('selected'); selectedOpts = selectedOpts.filter(function(x){return x!==idx;}); } else { el.classList.add('selected'); selectedOpts.push(idx); } } else { el.parentNode.querySelectorAll('.quiz-option').forEach(function(o){ o.classList.remove('selected'); }); el.classList.add('selected'); selectedOpts = [idx]; } document.getElementById('quizConfirm').style.display='block'; }
+function confirmQuiz(isMulti) { var q = quizState.list[quizState.idx]; var opts = document.querySelectorAll('#quizPlayArea .quiz-option'); var correct = false; if (isMulti) { var right = true; q.ans.forEach(function(a){ if (selectedOpts.indexOf(a)===-1) right=false; }); if (selectedOpts.length !== q.ans.length) right = false; correct = right; } else { correct = selectedOpts[0] === q.ans; } opts.forEach(function(o,i){ if (q.ans.indexOf?q.ans.indexOf(i)>-1:q.ans===i) o.classList.add('correct'); else if (o.classList.contains('selected')) o.classList.add('wrong'); }); if (!correct) { var wrong = Store.get('wrongQuiz', []); if (!wrong.find(function(w){return w.q===q.q;})) { wrong.push({cat:q.cat,q:q.q,opts:q.opts,ans:q.ans,point:q.point,answer:q.answer||''}); Store.set('wrongQuiz', wrong); } showToast('📕 已加入错题本'); } else { quizState.correct++; showToast('✅ 回答正确！'); } document.getElementById('quizConfirm').style.display='none'; setTimeout(function(){ selectedOpts=[]; quizState.idx++; renderQuizQuestion(); }, 1200); }
+function nextQuiz(isCorrect) { if (isCorrect) quizState.correct++; selectedOpts=[]; quizState.idx++; renderQuizQuestion(); }
+function showRefAnswer() { document.getElementById('refAnswer').style.display='block'; }
+function renderQuizResult() { var total = quizState.list.length; var correct = quizState.correct; var rate = Math.round(correct/total*100); document.getElementById('quizPlayArea').innerHTML = '<div class="card" style="text-align:center;"><div style="font-size:1.1rem;font-weight:600;color:var(--c-text-blue);margin-bottom:10px;">🎉 刷题完成</div><div class="stat-num" style="font-size:2.2rem;">'+rate+'%</div><div style="color:var(--c-text-sub);font-size:0.85rem;margin:6px 0;">答对 '+correct+'/'+total+'</div><div class="progress-bar" style="margin:10px 0;"><div class="progress-fill" style="width:'+rate+'%;"></div></div><button class="btn btn-primary" style="width:100%;margin-top:10px;" onclick="document.getElementById(\'quizPlayArea\').innerHTML=\'\';switchTab(\'quiz\',\'quiz-cat\');">返回</button></div>'; }
+function renderWrongList() { var wrong = Store.get('wrongQuiz', []); if (wrong.length===0) { document.getElementById('wrongList').innerHTML = '<div class="empty-hint">错题本为空，继续加油！</div>'; return; } document.getElementById('wrongList').innerHTML = wrong.map(function(w,i){ var ansText = ''; if (Array.isArray(w.ans)) { ansText = w.ans.map(function(a){return String.fromCharCode(65+a);}).join(','); } else if (w.ans===-1) { ansText = w.answer?w.answer.substring(0,50)+'...':'见参考答案'; } else { ansText = String.fromCharCode(65+w.ans); } return '<div class="card" style="margin-bottom:10px;padding:12px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="tag tag-blue">'+w.cat+'</span><span style="font-size:0.7rem;color:var(--c-danger);cursor:pointer;" onclick="removeWrong('+i+')">删除</span></div><div style="font-size:0.88rem;font-weight:500;margin-bottom:6px;">'+w.q+'</div><div style="font-size:0.8rem;color:var(--c-success);margin-bottom:4px;">✓ 正确答案：'+ansText+'</div><div style="font-size:0.75rem;color:var(--c-primary-deep);">📍 '+w.point+'</div></div>'; }).join(''); }
+function removeWrong(i) { var wrong = Store.get('wrongQuiz', []); wrong.splice(i,1); Store.set('wrongQuiz', wrong); renderWrongList(); showToast('已删除'); }
+// ============ 烘焙 ============
+var bakeBasic = [{name:'蔓越莓饼干',icon:'🍪',ingredients:['低筋面粉 150g','黄油 75g','糖粉 50g','蛋液 30g','蔓越莓干 40g'],steps:['黄油软化至手指可按压出坑','加入糖粉用刮刀拌匀，无需打发','分次加入蛋液搅匀，每次融合再加','筛入低筋面粉切拌至无干粉','蔓越莓切碎拌入面团','整形成长方体条状，冷冻1小时定型','取出切0.7cm厚片，摆入烤盘','烤箱预热165°C，烤18-20分钟至边缘微黄'],bake:'165°C / 18-20分钟',tips:'黄油切勿融化成液体，软化即可；切拌不要过度起筋',storage:'密封常温保存7天，冷冻1个月'},{name:'黄油曲奇',icon:'🫙',ingredients:['低筋面粉 100g','黄油 80g','糖粉 40g','蛋液 20g','盐 1g','香草精 少许'],steps:['黄油软化至室温','加入糖粉和盐，电动打蛋器打发至体积膨胀发白','分次加入蛋液和香草精打匀','筛入低筋面粉切拌均匀','装入裱花袋，在烤盘上挤花','烤箱预热170°C，烤15分钟'],bake:'170°C / 15分钟',tips:'黄油必须充分软化但不能化；裱花时手温会软化黄油，动作要快',storage:'密封常温保存10天'},{name:'原味纸杯蛋糕',icon:'🧁',ingredients:['低筋面粉 85g','鸡蛋 3个','细砂糖 60g','玉米油 25g','牛奶 25g'],steps:['鸡蛋全蛋加糖隔40°C温水打发','打至提起打蛋器滴落纹路不消失（约8分钟）','分2次筛入面粉，每次切拌均匀','取少量面糊与油奶混合物拌匀，再倒回主面糊','切拌均匀至无油圈','装入纸杯8分满，震两下排气','烤箱预热150°C，烤35分钟'],bake:'150°C / 35分钟',tips:'全蛋打发是关键，纹路不消失才算到位；切拌要轻柔防止消泡',storage:'常温2天，密封冷藏5天'},{name:'6寸戚风蛋糕',icon:'🎂',ingredients:['低筋面粉 50g','鸡蛋 3个','牛奶 30g','玉米油 30g','细砂糖 45g（蛋白用）','细砂糖 15g（蛋黄用）','柠檬汁 几滴'],steps:['蛋黄+15g糖搅匀，加油和奶乳化','筛入面粉Z字形拌匀成蛋黄糊','蛋白加柠檬汁，分3次加45g糖打发至硬性小尖角','取1/3蛋白与蛋黄糊翻拌均匀','倒回剩余蛋白中翻拌均匀','倒入6寸模具，震出大气泡','烤箱预热140°C，下层烤50分钟','出炉立即倒扣，完全冷却后脱模'],bake:'140°C / 50分钟',tips:'蛋白盆必须无水无油；翻拌切拌结合，不要画圈；出炉必须倒扣防塌陷',storage:'密封常温2天，冷藏3天'},{name:'巧克力熔岩蛋糕',icon:'🍫',ingredients:['黑巧克力 100g','黄油 80g','鸡蛋 2个','细砂糖 40g','低筋面粉 30g'],steps:['巧克力+黄油隔水融化搅匀','鸡蛋+糖打发至浓稠','将巧克力液倒入蛋液中拌匀','筛入面粉切拌均匀','倒入模具8分满','烤箱预热200°C，烤12分钟（表面凝固内部流动）','出炉后趁热脱模'],bake:'200°C / 12分钟',tips:'烘烤时间精确控制，多1分钟就全熟了；模具内壁涂黄油撒粉防粘',storage:'现做现吃，不可久放'},{name:'牛奶吐司',icon:'🍞',ingredients:['高筋面粉 250g','牛奶 140g','鸡蛋 1个','细砂糖 30g','盐 3g','酵母 3g','黄油 25g'],steps:['除黄油外所有材料揉成光滑面团','加入黄油继续揉至完全扩展（手套膜）','28°C发酵1小时至2倍大','排气分3等份滚圆，松弛15分钟','擀卷整形放入吐司盒','二次发酵至模具8分满','烤箱预热175°C，烤35分钟','出炉震模脱模冷却'],bake:'175°C / 35分钟',tips:'手套膜是柔软拉丝的关键；二发不能过头否则组织粗糙',storage:'密封常温3天，冷冻1个月'},{name:'抹茶千层蛋糕',icon:'🍵',ingredients:['低筋面粉 100g','抹茶粉 10g','鸡蛋 3个','牛奶 350g','黄油 30g','细砂糖 40g','淡奶油 400g','糖粉 30g'],steps:['面粉+抹茶粉过筛混合','鸡蛋+糖打散，加入粉类搅匀','分次加入牛奶搅匀，最后加融化黄油','过筛2遍确保无颗粒','平底锅小火摊薄饼皮，每张约30ml','饼皮冷却备用','淡奶油+糖粉打发至8分','一层饼皮一层奶油叠放','冷藏4小时定型'],bake:'免烤 / 冷藏4h+',tips:'饼皮要薄而均匀；每层奶油量一致才平整；抹茶粉选品质好的',storage:'冷藏保存2天'}],
+var bakeNew = [{name:'红豆软面包',icon:'🫘',ingredients:['高筋面粉 250g','白砂糖 18g','酵母 3g','牛奶 130g','鸡蛋 1个','黄油 25g','盐 2g','红豆沙 150g'],steps:['面粉+糖+酵母混合，打入鸡蛋，倒入牛奶，搅拌成絮状','上手揉搓成团，形成粗膜','加入黄油和盐，用搓衣服的手法揉出手套膜','红豆沙搓圆备用，每个25g左右','面团分成6个小剂子，向内折叠后滚圆，盖保鲜膜松弛15分钟','剂子按平排气，包入豆沙，滚圆','擀成牛舌状，用刀斜割出纹路，翻面，底部打薄','自上而下卷成长条状，捏紧收口（贝果整形法）','发酵至1.5倍大，表面刷蛋液，撒白芝麻','空气炸锅180°C，烤20分钟，上色后盖锡纸'],bake:'180°C / 20分钟（空气炸锅）',tips:'割纹要均匀美观；收口一定要捏紧防漏；空气炸锅注意观察上色',storage:'密封常温2天，冷冻1个月'},{name:'红豆奶酪包',icon:'🧀',ingredients:['高筋面粉 250g','糖 20g','酵母 3g','鸡蛋 1个','玉米油 20g','常温水 100g','蜜红豆 适量','奶油奶酪 适量'],steps:['面粉+糖+酵母+鸡蛋+油+水混合，上手揉成光滑面团','温暖处发酵至2倍大','按压排气分成小份，盖保鲜膜松弛20分钟','擀平放上蜜红豆馅料，包紧实再擀平','包入奶油奶酪再捏紧实，稍微按扁一点','空气炸锅底部倒点水，150°C烤15分钟，翻面再烤10分钟'],bake:'150°C / 25分钟（空气炸锅）',tips:'底部倒水保持面包湿润；翻面要轻柔防止奶酪漏出',storage:'密封常温2天，冷藏3天'},{name:'蜂蜜小面包',icon:'🍯',ingredients:['面粉 适量','鸡蛋 1个','牛奶 适量','酵母 适量','白糖 适量','蜂蜜 适量','白芝麻 适量'],steps:['面粉+鸡蛋+牛奶+酵母+白糖倒入碗中，揉成光滑面团','温暖处发酵至两倍大','分成8个小团，盖保鲜膜醒10分钟','擀成牛舌状，卷起来收口收紧','对半切开，蘸蜂蜜水','蘸上白糖白芝麻','放入锅中发酵至1.5倍大','表面刷一层蛋液，撒上白芝麻','150°C烤15分钟，翻面再烤10分钟'],bake:'150°C / 25分钟（空气炸锅）',tips:'蜂蜜水增加底部焦糖脆底；白芝麻要蘸均匀才好看',storage:'密封常温2天'},{name:'蔓越莓牛角包',icon:'🥐',ingredients:['高筋面粉 300g','蔓越莓干 50g','酵母 3g','盐 2g','白砂糖 30g','纯牛奶 190g'],steps:['牛奶+糖+盐+酵母搅拌均匀','加入高筋面粉和蔓越莓干，翻拌均匀','盖上保鲜膜静置15分钟，将面团四周拉伸向中间折叠','再盖上保鲜膜温暖地方发酵至原面团1.5倍大（有蜂窝孔）','垫上撒干粉，发酵好的面团按压排气','擀压成长方形，切成长三角形','从宽到窄卷起来，捏紧收口处','放空气炸锅不开火，二次发酵至1.5倍大','表面刷一层蛋黄液，撒白芝麻','空气炸锅150°C烤20分钟，翻面再烤8分钟'],bake:'150°C / 28分钟（空气炸锅）',tips:'二次发酵让面包更松软；收口捏紧防止烤制时散开',storage:'密封常温2天，冷冻1个月'},{name:'帕帕罗蒂咖啡包',icon:'☕',ingredients:['高筋面粉 270g','奶粉 15g','白砂糖 30g','冰鲜牛奶 140g','鸡蛋 1枚','耐高糖酵母 2.5g','黄油 30g（后放）','盐 3g（后放）','黄油 60g（咖啡酥皮）','白砂糖 50g（咖啡酥皮）','鸡蛋 1枚（咖啡酥皮）','低筋面粉 60g（咖啡酥皮）','黑咖啡粉 6g（咖啡酥皮）'],steps:['面包体：面粉+奶粉+糖+牛奶+鸡蛋+酵母混合揉成团','加入黄油和盐，继续揉至手套膜','温暖处发酵至2倍大','咖啡酥皮：黄油软化+糖打发，加入鸡蛋搅匀','筛入低筋面粉和咖啡粉，拌匀成酥皮面糊','面团排气分成8等份，滚圆松弛15分钟','面团表面挤上咖啡酥皮面糊（约覆盖2/3表面）','放入烤盘，二次发酵至1.5倍大','烤箱预热180°C，烤20分钟'],bake:'180°C / 20分钟',tips:'咖啡粉必须用速溶黑咖啡粉，不能用咖啡液或现磨粉；黄油提前室温软化',storage:'密封常温2天，冷藏3天'}];
+bakeBasic = bakeBasic.concat(bakeNew);
+var bakeAdv = [{name:'巴斯克芝士蛋糕',icon:'🧀',ingredients:['奶油奶酪 250g','细砂糖 60g','鸡蛋 2个','淡奶油 120g','低筋面粉 10g'],steps:['奶油奶酪室温软化，加糖搅拌顺滑','分次加入鸡蛋搅匀','加入淡奶油拌匀','筛入面粉搅匀过筛','倒入6寸模具（垫油纸高出模具）','烤箱预热220°C，烤25分钟，表面焦化','冷藏4小时以上口感最佳'],bake:'220°C / 25分钟',tips:'表面烤至深棕色焦化是特色，不要怕焦；必须冷藏后食用',storage:'冷藏保存3天'},{name:'提拉米苏',icon:'🍰',ingredients:['马斯卡彭奶酪 250g','淡奶油 200g','细砂糖 40g','蛋黄 3个','手指饼干 适量','浓缩咖啡 适量','可可粉 适量','朗姆酒 少许'],steps:['蛋黄加20g糖隔水打至浓稠发白','马斯卡彭奶酪搅拌顺滑，加入蛋黄糊拌匀','淡奶油加20g糖打发至7分','奶油与奶酪糊翻拌均匀','咖啡加朗姆酒混合，手指饼干快速蘸取（1秒）','一层饼干一层奶酪糊铺入模具','重复2-3层，顶部抹平','冷藏6小时以上，食用前筛可可粉'],bake:'免烤 / 冷藏6h+',tips:'手指饼干蘸咖啡1秒即可，多了会塌；马斯卡彭不能过度搅拌会油水分离',storage:'冷藏保存2天'},{name:'豆沙酥',icon:'🥮',ingredients:['低筋面粉 150g（油皮）','猪油/黄油 50g（油皮）','水 60g（油皮）','糖 20g（油皮）','低筋面粉 100g（油酥）','猪油/黄油 50g（油酥）','红豆沙 300g（馅料）'],steps:['油皮材料揉成光滑面团，醒30分钟','油酥材料混合成团','油皮和油酥各分10等份','油皮包油酥，收口朝上擀长卷起','醒15分钟后再次擀卷','中间按压对折，擀圆包入豆沙馅','收口朝下摆入烤盘','烤箱预热170°C，烤30分钟'],bake:'170°C / 30分钟',tips:'每次擀卷后必须松弛醒面；包馅时收口要捏紧防漏',storage:'密封常温5天'},{name:'雪媚娘',icon:'🍡',ingredients:['糯米粉 100g','玉米淀粉 30g','牛奶 180g','糖粉 40g','黄油 20g','淡奶油 200g','细砂糖 20g','水果丁 适量'],steps:['糯米粉+淀粉+糖粉+牛奶搅匀过筛','盖上保鲜膜蒸25分钟至凝固','趁热加入黄油揉匀至完全吸收','面团分30g/份，擀成薄圆皮','淡奶油加糖打发','皮铺入模具，挤入奶油放水果','再挤一层奶油，收口捏紧','冷藏1小时定型'],bake:'蒸25分钟 / 免烤',tips:'皮一定要擀薄；收口要捏紧否则会漏；操作时撒熟糯米粉防粘',storage:'冷藏保存2天，现做现吃最佳'},{name:'轻乳酪蛋糕',icon:'🧈',ingredients:['奶油奶酪 125g','牛奶 50g','黄油 30g','低筋面粉 30g','玉米淀粉 10g','鸡蛋 3个','细砂糖 50g','柠檬汁 几滴'],steps:['奶油奶酪+牛奶+黄油隔水融化搅匀','加入蛋黄搅匀','筛入低粉+淀粉拌匀过筛','蛋白+柠檬汁+糖打发至湿性发泡','分次将蛋白与奶酪糊翻拌','倒入模具（水浴法）','烤箱预热150°C，烤60分钟','烤完后在烤箱内闷30分钟再取出'],bake:'150°C / 60分钟（水浴）',tips:'水浴法保持湿润口感；蛋白打发至湿性即可不能过硬；冷却后冷藏更佳',storage:'冷藏保存3天'},{name:'芒果慕斯',icon:'🥭',ingredients:['消化饼干 80g','黄油 40g','芒果泥 250g','淡奶油 200g','细砂糖 40g','吉利丁片 10g','牛奶 50g'],steps:['饼干压碎+融化黄油混合压入模具底','吉利丁冰水泡软','芒果泥加热至微温，加入吉利丁搅溶','淡奶油+糖打发至6分','奶油与芒果泥翻拌均匀','倒入模具，冷藏4小时','表面装饰芒果丁'],bake:'免烤 / 冷藏4h+',tips:'吉利丁不能用沸水融化；芒果选熟透的甜度高；脱模用热毛巾敷模具外围',storage:'冷藏保存2天'}];
+var bakeShopList = ['低筋面粉','高筋面粉','玉米淀粉','黄油（无盐）','淡奶油','奶油奶酪','马斯卡彭奶酪','细砂糖','糖粉','鸡蛋','牛奶','玉米油','柠檬汁','香草精','蔓越莓干','红豆沙','蜜红豆','糯米粉','可可粉','朗姆酒','吉利丁片','手指饼干','酵母','奶粉','黑咖啡粉','白芝麻','蜂蜜'];
+var bakeToolsList = [{cat:'量具',items:['厨房电子秤','量杯','量勺','温度计']},{cat:'混合工具',items:['打蛋盆（大中小各一）','手动打蛋器','电动打蛋器','硅胶刮刀','面粉筛']},{cat:'成型工具',items:['裱花袋+裱花嘴','饼干模具','蛋糕模具（6寸/8寸）','纸杯','油纸/油布']},{cat:'烘烤',items:['烤箱','烤盘','隔热手套','冷却网']},{cat:'收纳建议',items:['密封罐存面粉/糖类','密封夹封口','冰箱分区存放奶制品','工具挂架收纳','模具竖立收纳盒']}];
+function renderBake(list, container) {
+  document.getElementById(container).innerHTML = list.map(function(b,i){ var id = container+'-'+i;
+    return '<div class="bake-card" id="'+id+'"><div class="bake-header" onclick="toggleBake(\''+id+'\')"><div class="bake-name"><span>'+b.icon+'</span>'+b.name+'</div><span class="collapse-arrow" style="transition:transform 0.35s;">▶</span></div><div class="bake-body"><div class="bake-body-inner">'
+      + '<div class="bake-section-title">🥄 食材配比</div>'
+      + '<div>'+b.ingredients.map(function(ing){ var parts = ing.split(' '); var last = parts[parts.length-1]; var name = parts.slice(0,parts.length).join(' '); var isNumber = /[0-9]/.test(last); return '<div class="info-row"><span class="label">'+name+'</span><span class="value">'+(isNumber?last:'--')+'</span></div>'; }).join('')+'</div>'
+      + '<div class="bake-section-title">👨‍🍳 分步操作</div><div class="step-list">'+b.steps.map(function(s){return '<div class="step-item">'+s+'</div>';}).join('')+'</div>'
+      + '<div class="bake-section-title">🌡️ 烘烤温度时长</div><div style="padding:8px 12px;background:var(--c-card-alt);border-radius:8px;font-size:0.85rem;font-weight:500;color:var(--c-primary-deep);">'+b.bake+'</div>'
+      + '<div class="bake-section-title">⚠️ 避雷技巧</div><div class="remind-bubble"><span>💡</span><div style="font-size:0.82rem;">'+b.tips+'</div></div>'
+      + '<div class="bake-section-title">📦 保存方式</div><div style="padding:8px 12px;background:var(--c-card-alt);border-radius:8px;font-size:0.82rem;">'+b.storage+'</div>'
+      + '</div></div></div>';
+  }).join('');
+}
+function toggleBake(id) { var card = document.getElementById(id); card.classList.toggle('open'); card.querySelector('.collapse-arrow').style.transform = card.classList.contains('open')?'rotate(90deg)':'rotate(0)'; }
+function renderBakeShop() { var saved = Store.get('bakeShop', {}); document.getElementById('bakeShopList').innerHTML = bakeShopList.map(function(it,i){ var id='s'+i; var done=saved[id]; return '<div class="check-item'+(done?' done':'')+'" onclick="toggleBakeShop(\''+id+'\')"><div class="check-box"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div><div class="check-text">'+it+'</div></div>'; }).join(''); }
+function toggleBakeShop(id) { var saved = Store.get('bakeShop', {}); saved[id]=!saved[id]; Store.set('bakeShop', saved); renderBakeShop(); }
+function renderBakeTools() { document.getElementById('bakeToolsList').innerHTML = bakeToolsList.map(function(g){ return '<div style="margin-bottom:12px;"><div style="font-weight:600;color:var(--c-text-blue);font-size:0.88rem;margin-bottom:6px;">'+g.cat+'</div>'+g.items.map(function(it){ return '<div class="info-row"><span class="label">'+it+'</span><span class="tag tag-blue">✓</span></div>'; }).join('')+'</div>'; }).join(''); }
+function searchBake() {
+  var q = document.getElementById('bakeSearch').value.toLowerCase().trim();
+  var allRecipes = bakeBasic.concat(bakeAdv);
+  var filtered = q ? allRecipes.filter(function(r){
+    return r.name.toLowerCase().indexOf(q)>-1 || r.ingredients.some(function(i){return i.toLowerCase().indexOf(q)>-1;});
+  }) : [];
+  if (q && filtered.length>0) {
+    renderBake(filtered, 'bakeBasicList');
+    document.getElementById('bakeAdvList').innerHTML = '';
+    showToast('🔍 找到 '+filtered.length+' 个相关食谱');
+  } else if (q && filtered.length===0) {
+    document.getElementById('bakeBasicList').innerHTML = '<div class="empty-hint">未找到匹配食谱，试试其他关键词</div>';
+    document.getElementById('bakeAdvList').innerHTML = '';
+  } else {
+    renderBake(bakeBasic, 'bakeBasicList');
+    renderBake(bakeAdv, 'bakeAdvList');
+  }
+}
+// ============ 储蓄理财 ============
+function renderFinance() {
+  var savings = Store.get('savings', {saved:0, history:{}});
+  var total = 84000; var saved = savings.saved || 0;
+  var rate = Math.round(saved/total*100);
+  document.getElementById('saveRate').textContent = rate+'%';
+  setTimeout(function(){ document.getElementById('saveProgress').style.width = Math.min(100,rate)+'%'; }, 100);
+  document.getElementById('savedAmount').textContent = saved.toLocaleString();
+  document.getElementById('remainAmount').textContent = (total-saved).toLocaleString();
+  renderSaveChart();
+  renderFinanceBreakdown();
+  renderFundRecommend();
+  renderDailySaveCheck();
+}
+function updateSavings() { var v = parseInt(document.getElementById('newSaveAmount').value); if (!v || v<0) { showToast('请输入有效金额'); return; } var savings = Store.get('savings', {saved:0, history:{}}); savings.saved = v; var month = new Date().getMonth()+1; savings.history[month] = v; Store.set('savings', savings); renderFinance(); showToast('✅ 储蓄进度已更新'); }
+function renderSaveChart() {
+  var savings = Store.get('savings', {saved:0, history:{}});
+  var months = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var data = []; for (var i=1;i<=12;i++){ data.push(savings.history[i]||0); }
+  var max = 84000;
+  var html = '<div class="chart-bar-container">';
+  data.forEach(function(v,i){ var h = Math.max(2, v/max*100); html += '<div class="chart-bar" style="height:0;" data-val="'+v+'" data-h="'+h+'"><span class="bar-val">'+(v>0?(v/1000).toFixed(0)+'k':'')+'</span></div>'; });
+  html += '</div><div class="chart-labels">';
+  months.forEach(function(m){ html += '<span>'+m+'</span>'; });
+  html += '</div>';
+  document.getElementById('saveChart').innerHTML = html;
+  setTimeout(function(){ document.querySelectorAll('#saveChart .chart-bar').forEach(function(b){ b.style.height = b.dataset.h+'%'; }); }, 100);
+}
+function renderFinanceBreakdown() {
+  var budget = Store.get('budget', []);
+  var month = new Date().getMonth();
+  var mExpenses = budget.filter(function(b){ return b.type==='expense' && new Date(b.date).getMonth()===month; });
+  var cats = {}; var total = 0;
+  mExpenses.forEach(function(b){ cats[b.cat] = (cats[b.cat]||0)+b.amount; total += b.amount; });
+  if (total === 0) { document.getElementById('financeBreakdown').innerHTML = '<div class="empty-hint">本月暂无支出数据</div>'; document.getElementById('financeTip').textContent = '记账后可查看支出风控分析'; return; }
+  var colors = ['#87CEEB','#4682B4','#F0B27A','#7FB3D5','#E59866','#5DADE2','#B0D8E8'];
+  var html = ''; var i = 0;
+  for (var cat in cats) { var pct = Math.round(cats[cat]/total*100); html += '<div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:3px;"><span>'+cat+'</span><span>¥'+cats[cat]+' ('+pct+'%)</span></div><div class="progress-bar" style="height:6px;"><div class="progress-fill" style="width:0;background:'+colors[i%colors.length]+';" data-w="'+pct+'"></div></div></div>'; i++; }
+  document.getElementById('financeBreakdown').innerHTML = html;
+  setTimeout(function(){ document.querySelectorAll('#financeBreakdown .progress-fill').forEach(function(f){ f.style.width = f.dataset.w+'%'; }); }, 100);
+  // 风控提示
+  var tip = '';
+  var foodCat = cats['餐饮']||0; var commute = cats['通勤餐饮']||0;
+  if ((foodCat+commute)/total > 0.4) tip = '⚠️ 餐饮通勤占比偏高(' + Math.round((foodCat+commute)/total*100) + '%)，建议控制外卖频率';
+  else if (total > 5000) tip = '⚠️ 本月支出较高，建议检查是否有非必要消费';
+  else tip = '✅ 本月支出结构合理，继续保持';
+  document.getElementById('financeTip').textContent = tip;
+}
+// 基金推荐
+var fundList = [
+  {name:'天弘沪深300ETF联接',code:'000961',type:'指数基金',risk:'中低',note:'跟踪沪深300大盘指数，适合长期定投'},
+  {name:'易方达中证500ETF联接',code:'161017',type:'指数基金',risk:'中',note:'覆盖中盘成长股，分散风险'},
+  {name:'招商中证白酒指数',code:'161725',type:'行业指数',risk:'中高',note:'消费行业龙头，波动较大需谨慎'},
+  {name:'交银施罗德新成长',code:'519736',type:'混合基金',risk:'中',note:'偏股混合，长期业绩稳健'},
+  {name:'广发稳健增长',code:'270002',type:'混合基金',risk:'中低',note:'股债平衡，回撤控制好'},
+  {name:'博时信用债',code:'050011',type:'债券基金',risk:'低',note:'纯债基金，波动小适合储蓄替代'}
+];
+function renderFundRecommend() {
+  document.getElementById('fundRecommend').innerHTML = fundList.map(function(f){
+    var riskColor = f.risk==='低'?'#27ae60':f.risk==='中低'?'#5DADE2':f.risk==='中'?'#f39c12':'#e74c3c';
+    return '<div style="padding:12px;margin-bottom:8px;background:var(--c-card-alt);border-radius:10px;">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;">'
+      + '<div><div style="font-weight:600;color:var(--c-text-blue);font-size:0.88rem;">'+f.name+'</div>'
+      + '<div style="font-size:0.75rem;color:var(--c-text-sub);">'+f.code+' · '+f.type+'</div></div>'
+      + '<span style="font-size:0.7rem;padding:2px 8px;border-radius:10px;background:'+riskColor+'20;color:'+riskColor+';font-weight:600;">'+f.risk+'风险</span>'
+      + '</div><div style="font-size:0.78rem;color:var(--c-text-sub);margin-top:4px;">💡 '+f.note+'</div></div>';
+  }).join('');
+}
+// 每日储蓄打卡
+function renderDailySaveCheck() {
+  var data = Store.get('dailySave', {dates:{}, streak:0, lastDate:''});
+  var today = new Date().toISOString().slice(0,10);
+  var days = [];
+  for (var i=6;i>=0;i--) { var d = new Date(); d.setDate(d.getDate()-i); days.push(d.toISOString().slice(0,10)); }
+  var html = '<div style="display:flex;gap:6px;justify-content:center;">';
+  days.forEach(function(d){ var done = data.dates[d]; html += '<div style="text-align:center;"><div style="width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;'+(done?'background:var(--c-success);color:#fff;':'background:var(--c-card-alt);color:var(--c-text-sub);')+'">'+(done?'✓':'○')+'</div><div style="font-size:0.6rem;color:var(--c-text-sub);margin-top:2px;">'+d.slice(5)+'</div></div>'; });
+  html += '</div>';
+  document.getElementById('dailySaveCheck').innerHTML = html;
+  document.getElementById('saveStreak').textContent = data.streak || 0;
+}
+function addDailySave() {
+  var amount = parseInt(document.getElementById('todaySaveAmount').value);
+  if (!amount || amount<=0) { showToast('请输入储蓄金额'); return; }
+  var data = Store.get('dailySave', {dates:{}, streak:0, lastDate:''});
+  var today = new Date().toISOString().slice(0,10);
+  data.dates[today] = amount;
+  var yesterday = new Date(); yesterday.setDate(yesterday.getDate()-1);
+  var yestStr = yesterday.toISOString().slice(0,10);
+  if (data.lastDate === yestStr || data.lastDate === today) { data.streak = (data.streak||0)+1; }
+  else if (data.lastDate !== today) { data.streak = 1; }
+  data.lastDate = today;
+  Store.set('dailySave', data);
+  // 同时更新总储蓄
+  var savings = Store.get('savings', {saved:0, history:{}});
+  savings.saved = (savings.saved||0) + amount;
+  var month = new Date().getMonth()+1;
+  savings.history[month] = savings.saved;
+  Store.set('savings', savings);
+  document.getElementById('todaySaveAmount').value = '';
+  renderFinance();
+  showToast('💰 今日储蓄 ¥'+amount+' 打卡成功！');
+}
+// ============ 记账 ============
+var budgetState = { type:'income', filter:'全部' };
+var budgetCats = { income:['💰 工资','🌙 夜班补贴','🎁 奖金','💼 兼职','📥 其他收入'], expense:['🍜 日常开销','🧁 烘焙食材','📚 考研资料网课','🚇 通勤餐饮','🏠 固定开支','💄 护肤保健','🎮 娱乐','📌 其他支出'] };
+var budgetCatIcons = {'💰 工资':'💰','🌙 夜班补贴':'🌙','🎁 奖金':'🎁','💼 兼职':'💼','📥 其他收入':'📥','🍜 日常开销':'🍜','🧁 烘焙食材':'🧁','📚 考研资料网课':'📚','🚇 通勤餐饮':'🚇','🏠 固定开支':'🏠','💄 护肤保健':'💄','🎮 娱乐':'🎮','📌 其他支出':'📌'};
+var budgetFiltersList = ['全部','日常开销','烘焙食材','考研资料网课','通勤餐饮','固定开支'];
+function setBudgetType(type) { budgetState.type = type; if (type==='income') { document.getElementById('typeIncomeBtn').className='btn btn-primary'; document.getElementById('typeExpenseBtn').className='btn btn-outline'; } else { document.getElementById('typeIncomeBtn').className='btn btn-outline'; document.getElementById('typeExpenseBtn').className='btn btn-primary'; } renderBudgetCat(); }
+function renderBudgetCat() { document.getElementById('budgetCategory').innerHTML = budgetCats[budgetState.type].map(function(c){return '<option>'+c+'</option>';}).join(''); }
+function renderBudgetFilters() { document.getElementById('budgetFilters').innerHTML = budgetFiltersList.map(function(f){ return '<span class="filter-chip'+(budgetState.filter===f?' active':'')+'" onclick="setBudgetFilter(\''+f+'\')">'+f+'</span>'; }).join(''); }
+function setBudgetFilter(f) { budgetState.filter = f; renderBudgetFilters(); renderBudgetList(); }
+function addBudget() { var cat = document.getElementById('budgetCategory').value; var amount = parseFloat(document.getElementById('budgetAmount').value); var note = document.getElementById('budgetNote').value; if (!amount||amount<=0) { showToast('请输入有效金额'); return; } var budget = Store.get('budget', []); budget.push({type:budgetState.type, cat:cat, amount:amount, note:note, date:new Date().toISOString()}); Store.set('budget', budget); document.getElementById('budgetAmount').value=''; document.getElementById('budgetNote').value=''; renderBudget(); showToast('✅ 记账成功'); }
+function importBills() {
+  var text = document.getElementById('importText').value.trim();
+  if (!text) { showToast('请粘贴账单文本'); return; }
+  var lines = text.split('\n'); var budget = Store.get('budget', []); var imported = 0;
+  var catMap = {'餐饮':'🍜 日常开销','交通':'🚇 通勤餐饮','购物':'📌 其他支出','日用':'📌 其他支出','娱乐':'🎮 娱乐','学习':'📚 考研资料网课','烘焙':'🧁 烘焙食材'};
+  lines.forEach(function(line){
+    var parts = line.trim().split(/\s+/);
+    if (parts.length < 3) return;
+    var date = parts[0], catStr = parts[1], amountStr = parts[2], note = parts.slice(3).join(' ') || '';
+    var amount = parseFloat(amountStr);
+    if (isNaN(amount)) return;
+    var type = amount >= 0 ? 'income' : 'expense';
+    var mappedCat = catMap[catStr] || (type==='income'?'📥 其他收入':'📌 其他支出');
+    budget.push({type:type, cat:mappedCat, amount:Math.abs(amount), note:note, date:date});
+    imported++;
+  });
+  Store.set('budget', budget);
+  document.getElementById('importText').value = '';
+  renderBudget();
+  showToast('📥 成功导入 '+imported+' 条记录');
+}
+function renderBudget() {
+  var budget = Store.get('budget', []); var month = new Date().getMonth();
+  var mItems = budget.filter(function(b){return new Date(b.date).getMonth()===month;});
+  var income=0, expense=0; mItems.forEach(function(b){ if(b.type==='income') income+=b.amount; else expense+=b.amount; });
+  animateBudgetNum('monthIncome', income, '¥'); animateBudgetNum('monthExpense', expense, '¥'); animateBudgetNum('monthBalance', income-expense, '¥');
+  // 超支提醒
+  var warnEl = document.getElementById('budgetWarn');
+  if (expense > income && income > 0) { warnEl.style.display='flex'; document.getElementById('budgetWarnText').textContent = '本月支出已超过收入 ¥'+(expense-income)+'，建议控制开支'; } else if (expense > 5000) { warnEl.style.display='flex'; document.getElementById('budgetWarnText').textContent = '本月支出已达 ¥'+expense+'，注意合理消费'; } else { warnEl.style.display='none'; }
+  renderBudgetFilters(); renderBudgetList(); renderBudgetReport();
+}
+function renderBudgetList() {
+  var budget = Store.get('budget', []); var month = new Date().getMonth();
+  var mItems = budget.filter(function(b){ return new Date(b.date).getMonth()===month && (budgetState.filter==='全部'||b.cat===budgetState.filter); });
+  mItems.sort(function(a,b){return new Date(b.date)-new Date(a.date);});
+  if (mItems.length===0) { document.getElementById('budgetList').innerHTML = '<div class="empty-hint">暂无记录</div>'; return; }
+  document.getElementById('budgetList').innerHTML = mItems.map(function(b){
+    return '<div class="budget-item"><div><div style="font-weight:500;">'+b.cat+(b.note?' · '+b.note:'')+'</div><div style="font-size:0.72rem;color:var(--c-text-sub);">'+new Date(b.date).toLocaleDateString('zh-CN')+'</div></div><div class="budget-amount '+(b.type==='income'?'income':'expense')+'">'+(b.type==='income'?'+':'-')+'¥'+b.amount+'</div></div>';
+  }).join('');
+}
+function renderBudgetReport() {
+  var budget = Store.get('budget', []); var month = new Date().getMonth();
+  var mItems = budget.filter(function(b){return new Date(b.date).getMonth()===month;});
+  var income=0, expense=0; mItems.forEach(function(b){ if(b.type==='income') income+=b.amount; else expense+=b.amount; });
+  // 考研专项
+  var examCats = ['考研资料网课']; var examExpense = 0;
+  mItems.forEach(function(b){ if(examCats.indexOf(b.cat)>-1) examExpense += b.amount; });
+  // 分类统计
+  var cats = {}; mItems.forEach(function(b){ if(b.type==='expense') cats[b.cat]=(cats[b.cat]||0)+b.amount; });
+  var topCats = Object.keys(cats).sort(function(a,b){return cats[b]-cats[a];}).slice(0,5);
+  var html = '<div class="info-row"><span class="label">本月收入</span><span class="value" style="color:var(--c-success);">¥'+income+'</span></div>';
+  html += '<div class="info-row"><span class="label">本月支出</span><span class="value" style="color:var(--c-danger);">¥'+expense+'</span></div>';
+  html += '<div class="info-row"><span class="label">结余</span><span class="value">¥'+(income-expense)+'</span></div>';
+  html += '<div class="info-row"><span class="label">考研专项支出</span><span class="value" style="color:var(--c-primary-deep);">¥'+examExpense+'</span></div>';
+  html += '<div style="margin-top:10px;font-size:0.82rem;color:var(--c-text-sub);margin-bottom:6px;">支出占比TOP5</div>';
+  if (topCats.length===0) html += '<div class="empty-hint">暂无支出数据</div>';
+  else topCats.forEach(function(c){ var pct = expense>0?Math.round(cats[c]/expense*100):0; html += '<div style="margin-bottom:6px;"><div style="display:flex;justify-content:space-between;font-size:0.8rem;"><span>'+c+'</span><span>'+pct+'%</span></div><div class="progress-bar" style="height:5px;"><div class="progress-fill" style="width:0;" data-w="'+pct+'"></div></div></div>'; });
+  document.getElementById('budgetReport').innerHTML = html;
+  setTimeout(function(){ document.querySelectorAll('#budgetReport .progress-fill').forEach(function(f){ f.style.width=f.dataset.w+'%'; }); }, 100);
+}
+function animateBudgetNum(id, target, prefix) { var el = document.getElementById(id); if(!el) return; var cur = parseInt(el.textContent.replace(/[^\d]/g,''))||0; var step = Math.max(1, Math.ceil(Math.abs(target-cur)/20)); var timer = setInterval(function(){ if(cur<target){cur+=step; if(cur>target)cur=target;} else if(cur>target){cur-=step; if(cur<target)cur=target;} el.textContent = prefix+cur; if(cur===target) clearInterval(timer); }, 25); }
+// ============ 旅游计划 ============
+var travelPackItems = ['身份证','手机+充电宝','换洗衣物','洗漱用品','常备药品','口罩','雨伞','防晒霜','水杯','零食','耳机','现金/银行卡','学生证（优惠）','护理资格证（备用）'];
+function renderTravel() { renderTravelList(); renderTravelPack(); loadEmergency(); }
+function addTravelPlan() {
+  var plan = { name:document.getElementById('travelName').value, type:document.getElementById('travelType').value, days:document.getElementById('travelDays').value, date:document.getElementById('travelDate').value, budget:document.getElementById('travelBudget').value, transport:document.getElementById('travelTransport').value, hotel:document.getElementById('travelHotel').value, route:document.getElementById('travelRoute').value, food:document.getElementById('travelFood').value, created:new Date().toISOString() };
+  if (!plan.name) { showToast('请输入计划名称'); return; }
+  // 检查是否考研冲刺期
+  if (plan.date) { var m = new Date(plan.date).getMonth()+1; if (m===11||m===12) { showToast('⚠️ 11-12月为考研冲刺期，不建议出游'); } }
+  var plans = Store.get('travelPlans', []); plans.push(plan); Store.set('travelPlans', plans);
+  ['travelName','travelDays','travelDate','travelBudget','travelRoute','travelFood'].forEach(function(id){document.getElementById(id).value='';});
+  renderTravelList(); showToast('✅ 计划已保存');
+}
+function renderTravelList() {
+  var plans = Store.get('travelPlans', []);
+  if (plans.length===0) { document.getElementById('travelList').innerHTML = '<div class="empty-hint">暂无出游计划</div>'; return; }
+  document.getElementById('travelList').innerHTML = plans.map(function(p,i){
+    return '<div class="card" style="margin-bottom:10px;padding:14px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-weight:600;color:var(--c-text-blue);">'+(p.type==='short'?'🚗':'✈️')+' '+p.name+'</span><span style="font-size:0.7rem;color:var(--c-danger);cursor:pointer;" onclick="delTravel('+i+')">删除</span></div>'
+      + '<div class="info-row"><span class="label">天数</span><span class="value">'+p.days+'天</span></div>'
+      + (p.date?'<div class="info-row"><span class="label">出发</span><span class="value">'+p.date+'</span></div>':'')
+      + (p.budget?'<div class="info-row"><span class="label">预算</span><span class="value">¥'+p.budget+'</span></div>':'')
+      + '<div class="info-row"><span class="label">交通</span><span class="value">'+p.transport+'</span></div>'
+      + '<div class="info-row"><span class="label">住宿</span><span class="value">'+p.hotel+'</span></div>'
+      + (p.route?'<div style="margin-top:6px;font-size:0.8rem;"><b>📍 行程动线：</b><br>'+p.route.replace(/\n/g,'<br>')+'</div>':'')
+      + (p.food?'<div style="margin-top:6px;font-size:0.8rem;"><b>🍜 美食清单：</b><br>'+p.food.replace(/\n/g,'<br>')+'</div>':'')
+      + '</div>';
+  }).join('');
+}
+function delTravel(i) { var plans = Store.get('travelPlans', []); plans.splice(i,1); Store.set('travelPlans', plans); renderTravelList(); showToast('已删除'); }
+function renderTravelPack() { var saved = Store.get('travelPack', {}); document.getElementById('travelPackList').innerHTML = travelPackItems.map(function(it,i){ var id='p'+i; var done=saved[id]; return '<div class="check-item'+(done?' done':'')+'" onclick="togglePack(\''+id+'\')"><div class="check-box"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div><div class="check-text">'+it+'</div></div>'; }).join(''); }
+function togglePack(id) { var saved = Store.get('travelPack', {}); saved[id]=!saved[id]; Store.set('travelPack', saved); renderTravelPack(); }
+function loadEmergency() { var em = Store.get('emergency', {}); ['emContact1','emContact2','emPolice','emInsurance','emMedical'].forEach(function(id){ document.getElementById(id).value = em[id]||''; }); }
+function saveEmergency() { var em = {}; ['emContact1','emContact2','emPolice','emInsurance','emMedical'].forEach(function(id){ em[id]=document.getElementById(id).value; }); Store.set('emergency', em); showToast('✅ 应急档案已保存'); }
+// ============ 独立行程计划 ============
+var tripThemes = [{id:'relax',icon:'🏖️',name:'休闲度假'},{id:'city',icon:'🏙️',name:'城市探店'},{id:'seaside',icon:'🌊',name:'海边出游'},{id:'mountain',icon:'⛰️',name:'山野徒步'},{id:'culture',icon:'🏛️',name:'文化古都'}];
+var tripState = { theme:'relax', days:[] };
+function renderTrip() { renderTripThemes(); renderTripSaved(); renderTripTemplates(); renderTripFreeDates(); updateTripCost(); }
+function renderTripThemes() { document.getElementById('tripThemePicker').innerHTML = tripThemes.map(function(t){ return '<span class="filter-chip'+(tripState.theme===t.id?' active':'')+'" onclick="selectTripTheme(\''+t.id+'\')">'+t.icon+' '+t.name+'</span>'; }).join(''); }
+function selectTripTheme(id) { tripState.theme = id; renderTripThemes(); }
+function addTripDay() {
+  var days = document.getElementById('tripDays').value || 1;
+  var dayNum = document.querySelectorAll('#tripDailyPlan .timeline-item').length + 1;
+  if (dayNum > parseInt(days)) { showToast('已达到设定天数'); return; }
+  var html = '<div class="timeline-item" id="tripDay'+dayNum+'"><div class="timeline-time">第'+dayNum+'天</div><div class="timeline-content">'
+    + '<div style="font-size:0.78rem;color:var(--c-text-sub);margin-bottom:4px;">上午行程</div><input type="text" placeholder="如：到达酒店+海边漫步" style="margin-bottom:6px;" class="trip-am">'
+    + '<div style="font-size:0.78rem;color:var(--c-text-sub);margin-bottom:4px;">下午行程</div><input type="text" placeholder="如：景区游览" style="margin-bottom:6px;" class="trip-pm">'
+    + '<div style="font-size:0.78rem;color:var(--c-text-sub);margin-bottom:4px;">休息缓冲（预留）</div><input type="text" placeholder="如：回酒店午休/自由活动" class="trip-rest">'
+    + '</div></div>';
+  var div = document.createElement('div'); div.innerHTML = html; div.firstChild.classList.add('timeline-item');
+  document.getElementById('tripDailyPlan').appendChild(div.firstChild);
+}
+function updateTripCost() { var t = parseInt(document.getElementById('tripCostTransport').value)||0; var h = parseInt(document.getElementById('tripCostHotel').value)||0; var f = parseInt(document.getElementById('tripCostFood').value)||0; var tk = parseInt(document.getElementById('tripCostTicket').value)||0; document.getElementById('tripCostTotal').textContent = '¥'+(t+h+f+tk); }
+['tripCostTransport','tripCostHotel','tripCostFood','tripCostTicket'].forEach(function(id){ document.addEventListener('input', function(e){ if(e.target.id===id) updateTripCost(); }); });
+function renderTripFreeDates() {
+  var saved = Store.get('shiftInput', {});
+  var restDays = [];
+  for (var d=0; d<7; d++){ if (saved[d] === 'rest') restDays.push(d); }
+  var html = '';
+  if (restDays.length === 0) {
+    html += '<div class="remind-bubble"><span>⏰</span><div style="font-size:0.8rem;">暂未录入排班数据。请先到<b>排班作息</b>模块录入本周排班，系统将自动筛选可出行日期。</div></div>';
+  } else {
+    html += '<div class="remind-bubble"><span>✅</span><div style="font-size:0.8rem;">根据本周排班录入，以下为休息日可出行：</div></div>';
+    // 计算实际日期
+    var today = new Date();
+    var todayIdx = getTodayWeekday();
+    restDays.forEach(function(d){
+      var diff = d - todayIdx; if (diff < 0) diff += 7;
+      var date = new Date(today); date.setDate(today.getDate() + diff);
+      var dateStr = (date.getMonth()+1) + '月' + date.getDate() + '日(' + weekDays[d] + ')';
+      // 检查是否考研冲刺期
+      var m = date.getMonth()+1;
+      if (m === 11 || m === 12) {
+        html += '<div class="info-row"><span class="label">📅 '+dateStr+'</span><span class="tag tag-red">考研期·不宜</span></div>';
+      } else {
+        html += '<div class="info-row"><span class="label">📅 '+dateStr+'</span><span class="tag tag-green">可出行</span></div>';
+      }
+    });
+    // 连续休息日推荐
+    var consecutive = findConsecutiveRestDays(restDays);
+    if (consecutive.length > 0) {
+      html += '<div style="margin-top:8px;font-size:0.82rem;color:var(--c-primary-deep);font-weight:600;">🌟 连续休息日推荐（适合短途游）：</div>';
+      consecutive.forEach(function(c){
+        html += '<div class="info-row"><span class="label">'+c.label+'</span><span class="tag tag-blue">'+c.days+'天</span></div>';
+      });
+    }
+  }
+  html += '<div class="remind-bubble" style="margin-top:8px;"><span>🚫</span><div style="font-size:0.8rem;">11-12月考研冲刺期日期已自动标记为不宜出行</div></div>';
+  document.getElementById('tripFreeDates').innerHTML = html;
+}
+function findConsecutiveRestDays(restDays) {
+  var result = [];
+  var sorted = restDays.slice().sort(function(a,b){return a-b;});
+  var i = 0;
+  while (i < sorted.length) {
+    var start = sorted[i]; var end = start; var count = 1;
+    while (i+1 < sorted.length && sorted[i+1] === end+1) { end = sorted[i+1]; count++; i++; }
+    if (count >= 2) {
+      var today = new Date(); var todayIdx = getTodayWeekday();
+      var diff = start - todayIdx; if (diff < 0) diff += 7;
+      var date = new Date(today); date.setDate(today.getDate() + diff);
+      var dateStr = (date.getMonth()+1) + '/' + date.getDate();
+      result.push({label: weekDays[start] + '-' + weekDays[end] + ' (' + dateStr + ')', days: count});
+    }
+    i++;
+  }
+  return result;
+}
+function saveTrip() {
+  var name = document.getElementById('tripName').value;
+  if (!name) { showToast('请输入行程名称'); return; }
+  var trip = { name:name, theme:tripState.theme, date:document.getElementById('tripDate').value, days:document.getElementById('tripDays').value, budget:document.getElementById('tripBudget').value, costs:{transport:document.getElementById('tripCostTransport').value||0, hotel:document.getElementById('tripCostHotel').value||0, food:document.getElementById('tripCostFood').value||0, ticket:document.getElementById('tripCostTicket').value||0}, daily:[], created:new Date().toISOString() };
+  document.querySelectorAll('#tripDailyPlan .timeline-item').forEach(function(item){ trip.daily.push({am:item.querySelector('.trip-am').value, pm:item.querySelector('.trip-pm').value, rest:item.querySelector('.trip-rest').value}); });
+  var trips = Store.get('trips', []); trips.push(trip); Store.set('trips', trips);
+  showToast('✅ 行程已保存'); renderTripSaved(); renderTripTemplates();
+}
+function renderTripSaved() {
+  var trips = Store.get('trips', []);
+  if (trips.length===0) { document.getElementById('tripSavedList').innerHTML = '<div class="empty-hint">暂无保存行程</div>'; return; }
+  document.getElementById('tripSavedList').innerHTML = trips.map(function(t,i){
+    var themeName = tripThemes.find(function(x){return x.id===t.theme;}); themeName = themeName?themeName.icon+' '+themeName.name:'';
+    return '<div class="card" style="margin-bottom:10px;padding:14px;"><div style="display:flex;justify-content:space-between;margin-bottom:8px;"><span style="font-weight:600;color:var(--c-text-blue);">'+themeName+' · '+t.name+'</span><span style="font-size:0.7rem;color:var(--c-danger);cursor:pointer;" onclick="delTrip('+i+')">删除</span></div>'
+      + '<div class="info-row"><span class="label">日期</span><span class="value">'+(t.date||'未设定')+'</span></div>'
+      + '<div class="info-row"><span class="label">天数</span><span class="value">'+t.days+'天</span></div>'
+      + '<div class="info-row"><span class="label">总预算</span><span class="value">¥'+(t.budget||'未设定')+'</span></div>'
+      + '<div class="info-row"><span class="label">交通/住宿/餐饮/门票</span><span class="value">'+t.costs.transport+'/'+t.costs.hotel+'/'+t.costs.food+'/'+t.costs.ticket+'</span></div>'
+      + (t.daily.length>0?'<div style="margin-top:8px;font-size:0.8rem;"><b>📆 每日行程：</b></div><div class="timeline" style="margin-top:6px;">'+t.daily.map(function(d,idx){return '<div class="timeline-item"><div class="timeline-time">第'+(idx+1)+'天</div><div class="timeline-content" style="font-size:0.78rem;">上午：'+(d.am||'—')+'<br>下午：'+(d.pm||'—')+'<br>缓冲：'+(d.rest||'—')+'</div></div>';}).join('')+'</div>':'')
+      + '<button class="btn btn-outline btn-sm" style="margin-top:8px;" onclick="useAsTemplate('+i+')">📌 存为模板</button>'
+      + '</div>';
+  }).join('');
+}
+function delTrip(i) { var trips = Store.get('trips', []); trips.splice(i,1); Store.set('trips', trips); renderTripSaved(); renderTripTemplates(); showToast('已删除'); }
+function useAsTemplate(i) { var trips = Store.get('trips', []); var templates = Store.get('tripTemplates', []); templates.push(trips[i]); Store.set('tripTemplates', templates); showToast('✅ 已存为模板'); renderTripTemplates(); }
+function renderTripTemplates() {
+  var templates = Store.get('tripTemplates', []);
+  if (templates.length===0) { document.getElementById('tripTemplateList').innerHTML = '<div class="empty-hint">暂无模板，保存行程后可复用</div>'; return; }
+  document.getElementById('tripTemplateList').innerHTML = templates.map(function(t,i){
+    return '<div class="card" style="margin-bottom:10px;padding:14px;"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span style="font-weight:600;color:var(--c-text-blue);">📌 '+t.name+'</span><span style="font-size:0.7rem;color:var(--c-danger);cursor:pointer;" onclick="delTemplate('+i+')">删除</span></div><div class="info-row"><span class="label">天数</span><span class="value">'+t.days+'天</span></div><div class="info-row"><span class="label">预算</span><span class="value">¥'+(t.budget||'—')+'</span></div></div>';
+  }).join('');
+}
+function delTemplate(i) { var templates = Store.get('tripTemplates', []); templates.splice(i,1); Store.set('tripTemplates', templates); renderTripTemplates(); showToast('已删除'); }
+// ============ 排班录入器 + 智能联动 ============
+var shiftTypes = [
+  {id:'day',icon:'☀️',label:'白班',color:'#87CEEB'},
+  {id:'night',icon:'🌙',label:'夜班',color:'#4682B4'},
+  {id:'rest',icon:'🛌',label:'休息',color:'#5DADE2'},
+  {id:'off',icon:'—',label:'未排',color:'#ccc'}
+];
+var weekDays = ['周一','周二','周三','周四','周五','周六','周日'];
+var shiftInput = {}; // {0:'day', 1:'night', ...}
+function renderShiftInput() {
+  var saved = Store.get('shiftInput', {});
+  shiftInput = {};
+  for (var i=0;i<7;i++) shiftInput[i] = saved[i] || 'off';
+  var html = '<div style="display:flex;gap:4px;margin-bottom:10px;flex-wrap:wrap;">';
+  shiftTypes.forEach(function(s){
+    html += '<div style="text-align:center;flex:1;min-width:60px;">'
+      + '<div style="font-size:1.2rem;">'+s.icon+'</div>'
+      + '<div style="font-size:0.68rem;color:var(--c-text-sub);">'+s.label+'</div>'
+      + '</div>';
+  });
+  html += '</div>';
+  // 每天选择
+  html += '<div style="display:flex;flex-direction:column;gap:8px;">';
+  for (var d=0; d<7; d++){
+    html += '<div style="display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--c-card-alt);border-radius:10px;">'
+      + '<div style="font-weight:600;color:var(--c-text-blue);font-size:0.85rem;min-width:42px;">'+weekDays[d]+'</div>'
+      + '<div style="display:flex;gap:4px;flex:1;">';
+    shiftTypes.forEach(function(s){
+      var active = shiftInput[d] === s.id;
+      html += '<div onclick="setShift('+d+',\''+s.id+'\')" style="flex:1;text-align:center;padding:6px 2px;border-radius:8px;cursor:pointer;font-size:0.75rem;transition:all var(--transition);'
+        + (active ? 'background:'+s.color+';color:#fff;font-weight:600;box-shadow:0 2px 6px var(--c-shadow);' : 'background:var(--c-card);color:var(--c-text-sub);')
+        + '">'+s.icon+'</div>';
+    });
+    html += '</div></div>';
+  }
+  html += '</div>';
+  document.getElementById('shiftInputArea').innerHTML = html;
+  renderShiftCalendar();
+}
+function setShift(day, type) {
+  shiftInput[day] = type;
+  renderShiftInput();
+}
+function saveShifts() {
+  Store.set('shiftInput', shiftInput);
+  // 记录保存日期
+  Store.set('shiftSavedDate', new Date().toDateString());
+  renderShiftCalendar();
+  renderTodayShiftBanner();
+  showToast('✅ 排班已保存，全模块已联动更新');
+  // 联动首页
+  renderHome();
+}
+function clearShifts() {
+  shiftInput = {};
+  for (var i=0;i<7;i++) shiftInput[i] = 'off';
+  Store.set('shiftInput', shiftInput);
+  renderShiftInput();
+  renderTodayShiftBanner();
+  showToast('已清空，请重新录入');
+}
+// 获取今天对应周几（0=周一）
+function getTodayWeekday() {
+  var day = new Date().getDay(); // 0=周日
+  return day === 0 ? 6 : day - 1; // 转为0=周一
+}
+// 获取今日排班
+function getTodayShift() {
+  var saved = Store.get('shiftInput', {});
+  var today = getTodayWeekday();
+  return saved[today] || 'off';
+}
+// 排班日历视图
+function renderShiftCalendar() {
+  var saved = Store.get('shiftInput', {});
+  var html = '<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">';
+  var todayIdx = getTodayWeekday();
+  for (var d=0; d<7; d++){
+    var s = saved[d] || 'off';
+    var st = shiftTypes.find(function(x){return x.id===s;});
+    var isToday = d === todayIdx;
+    html += '<div style="text-align:center;padding:10px 4px;border-radius:10px;background:'+(isToday?st.color:'var(--c-card-alt)')+';color:'+(isToday?'#fff':'var(--c-text)')+';border:2px solid '+(isToday?st.color:'transparent')+';transition:all var(--transition);">'
+      + '<div style="font-size:0.68rem;opacity:0.8;">'+weekDays[d]+'</div>'
+      + '<div style="font-size:1.4rem;margin:4px 0;">'+st.icon+'</div>'
+      + '<div style="font-size:0.65rem;font-weight:600;">'+st.label+'</div>'
+      + (isToday ? '<div style="font-size:0.58rem;margin-top:2px;opacity:0.9;">今天</div>' : '')
+      + '</div>';
+  }
+  html += '</div>';
+  // 统计
+  var counts = {day:0,night:0,rest:0,off:0};
+  for (var d=0;d<7;d++){ counts[saved[d]||'off']++; }
+  html += '<div style="display:flex;gap:8px;margin-top:12px;justify-content:center;">';
+  html += '<span class="tag tag-blue">白班 '+counts.day+'</span>';
+  html += '<span class="tag tag-blue">夜班 '+counts.night+'</span>';
+  html += '<span class="tag tag-green">休息 '+counts.rest+'</span>';
+  if (counts.off > 0) html += '<span class="tag tag-orange">未排 '+counts.off+'</span>';
+  html += '</div>';
+  document.getElementById('shiftCalendar').innerHTML = html;
+  renderTodayShiftBanner();
+}
+// 今日排班横幅
+function renderTodayShiftBanner() {
+  var shift = getTodayShift();
+  var st = shiftTypes.find(function(x){return x.id===shift;});
+  var banner = document.getElementById('todayShiftBanner');
+  if (!banner) return;
+  if (shift === 'off') {
+    banner.innerHTML = '<div class="remind-bubble"><span>❓</span><div style="font-size:0.85rem;"><b>今日未排班</b>，请先在上方录入本周排班，录入后学习计划、单词任务量、旅游出行推荐将自动联动。</div></div>';
+    return;
+  }
+  var tips = {
+    day: {title:'今日白班 ☀️',tip:'下班后黄金学习时段18:30-22:00，建议护综+英语各1小时',action:'切换白班时间表'},
+    night: {title:'今日夜班 🌙',tip:'夜班间隙碎片化学习（单词5个+单选2题），下班后优先补眠，不强求学习',action:'切换夜班时间表'},
+    rest: {title:'今日休息 🛌',tip:'黄金复习日！建议护综3h+英语2h+政治1h，可安排整套模考',action:'切换休息日时间表'}
+  };
+  var t = tips[shift];
+  banner.innerHTML = '<div class="remind-bubble" style="border-left-color:'+st.color+';background:'+st.color+'15;"><span style="font-size:1.2rem;">'+st.icon+'</span><div style="font-size:0.85rem;"><b>'+t.title+'</b><br><span style="font-size:0.8rem;color:var(--c-text-sub);">'+t.tip+'</span></div></div>'
+    + '<button class="btn btn-outline btn-sm" style="margin-top:6px;" onclick="autoSwitchSchedule(\''+shift+'\')">'+t.action+' →</button>';
+}
+// 自动切换到今日排班时间表
+function autoSwitchSchedule(type) {
+  curSchedule = type;
+  document.querySelectorAll('#page-schedule > .card:nth-child(3) .tab-btn').forEach(function(b){
+    b.classList.remove('active');
+    if (b.getAttribute('onclick').indexOf("'"+type+"'") > -1) b.classList.add('active');
+  });
+  renderSchedule();
+  showToast('已切换至'+(type==='day'?'白班':type==='night'?'夜班':'休息日')+'时间表');
+}
+var scheduleData = {day:{title:'☀️ 白班学习时间表',items:[{time:'06:30-07:00',task:'起床洗漱+早餐'},{time:'07:00-07:30',task:'通勤路上听英语单词音频'},{time:'07:30-12:00',task:'🏥 白班工作'},{time:'12:00-13:00',task:'午休·碎片化刷题15min+午睡'},{time:'13:00-17:00',task:'🏥 白班工作'},{time:'17:00-18:00',task:'通勤+晚餐'},{time:'18:30-20:00',task:'护理综合章节复习（重点）'},{time:'20:00-21:00',task:'英语阅读真题精读1篇'},{time:'21:00-21:30',task:'政治知识点浏览/刷题'},{time:'21:30-22:00',task:'单词复习+错题回顾'},{time:'22:30',task:'休息，保证7h睡眠'}]},night:{title:'🌙 夜班学习时间表',items:[{time:'18:00-19:00',task:'起床+晚餐+准备上班'},{time:'19:00-19:30',task:'通勤·单词音频'},{time:'19:30-08:00',task:'🏥 夜班工作（间隙碎片化背词/轻刷题）'},{time:'夜班间隙',task:'每次15min：单词5个+单选2题（不碰大题）'},{time:'08:00-09:00',task:'下班通勤+简单早餐'},{time:'09:00-12:00',task:'⚠️ 不安排高强度学习，优先睡眠'},{time:'12:00-13:00',task:'午餐+轻度复习（听音频）'},{time:'13:00-17:00',task:'补觉（核心恢复）'},{time:'17:00-18:00',task:'起床活动+晚餐'},{time:'18:00-19:00',task:'低强度：整理笔记/浏览错题'},{time:'19:00',task:'准备继续夜班或休息'}]},rest:{title:'🛌 休息日学习时间表',items:[{time:'07:30-08:30',task:'起床+早餐+晨读单词30min'},{time:'08:30-11:30',task:'护理综合深度复习（3h黄金时段）'},{time:'11:30-13:00',task:'午餐+午休'},{time:'13:00-15:00',task:'英语全套真题训练（阅读+翻译）'},{time:'15:00-15:30',task:'休息+下午茶'},{time:'15:30-17:00',task:'政治刷题/背诵'},{time:'17:00-18:00',task:'运动放松'},{time:'18:00-19:00',task:'晚餐'},{time:'19:00-21:00',task:'整套真题模考/错题专项'},{time:'21:00-22:00',task:'当日复盘+明日计划'},{time:'22:00',task:'自由时间+休息'}]}};
+var curSchedule = 'day';
+function renderSchedule() {
+  var d = scheduleData[curSchedule];
+  var html = '<div style="font-weight:600;color:var(--c-text-blue);margin-bottom:12px;">'+d.title+'</div>';
+  d.items.forEach(function(it){ html += '<div class="info-row"><span class="label" style="font-weight:500;color:var(--c-primary-deep);min-width:90px;">'+it.time+'</span><span class="value" style="text-align:right;">'+it.task+'</span></div>'; });
+  document.getElementById('scheduleContent').innerHTML = html;
+  var recovery = [{icon:'😴',title:'优先补眠',text:'下夜班后至少保证4-5小时连续睡眠，环境遮光安静'},{icon:'🍽️',title:'饮食调理',text:'多补充维生素B族和蛋白质，避免高糖高脂，适量咖啡因但下午2点后停饮'},{icon:'📚',title:'学习降级',text:'夜班当天及次日不安排新内容学习，仅做复习/音频类轻任务'},{icon:'🏃',title:'适度运动',text:'起床后轻度拉伸或散步15分钟，促进清醒但不剧烈消耗'},{icon:'💧',title:'水分补充',text:'夜班期间每2小时喝水，防止脱水加重疲劳'},{icon:'🚫',title:'禁忌事项',text:'下夜班不饮酒、不暴食、不连续刷题超过30分钟'}];
+  document.getElementById('nightRecovery').innerHTML = recovery.map(function(r){ return '<div class="remind-bubble"><span>'+r.icon+'</span><div><b>'+r.title+'</b><br><span style="font-size:0.8rem;">'+r.text+'</span></div></div>'; }).join('');
+}
+function switchSchedule(type, el) { curSchedule = type; el.parentNode.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');}); el.classList.add('active'); renderSchedule(); }
+// ============ 智能行程生成 ============
+var smartItineraries = {
+  xiamen: {name:'厦门 · 鼓浪屿',days:3,tips:'11月-次年3月最佳，避开暑假高峰期',daysPlan:[
+    {day:1,morning:'抵达厦门 → 入住 → 中山路步行街逛吃',afternoon:'南普陀寺 → 厦门大学（需预约）',evening:'沙坡尾文创街区，推荐：沙茶面、海蛎煎',stay:'曾厝垵民宿'},
+    {day:2,morning:'鼓浪屿一日游（提前3天购船票）→ 日光岩',afternoon:'菽庄花园 → 钢琴博物馆 → 龙头路小吃街',evening:'环岛路骑行/散步，推荐：姜母鸭、土笋冻',stay:'曾厝垵民宿'},
+    {day:3,morning:'环岛路 → 白城沙滩 → 胡里山炮台',afternoon:'集美学村（如时间充裕）→ 返程',evening:'伴手礼：鼓浪屿馅饼、苏小糖牛轧糖',stay:''}
+  ]},
+  sanya: {name:'三亚 · 海岛度假',days:4,tips:'11月-次年4月最佳，避开台风季',daysPlan:[
+    {day:1,morning:'抵达三亚 → 入住亚龙湾/海棠湾',afternoon:'亚龙湾沙滩 → 热带天堂森林公园',evening:'第一市场海鲜加工，推荐：椰子鸡',stay:'亚龙湾度假酒店'},
+    {day:2,morning:'蜈支洲岛一日游（潜水/水上项目）',afternoon:'岛上自助午餐 → 情人桥 → 观日岩',evening:'海棠湾免税店购物',stay:'亚龙湾度假酒店'},
+    {day:3,morning:'南山文化旅游区 → 108米海上观音',afternoon:'天涯海角 → 椰梦长廊日落',evening:'大东海夜市，推荐：抱罗粉、清补凉',stay:'三亚湾酒店'},
+    {day:4,morning:'鹿回头山顶公园 → 俯瞰三亚全景',afternoon:'购买热带水果伴手礼 → 返程',evening:'推荐：芒果、莲雾、椰子糖',stay:''}
+  ]},
+  chengdu: {name:'成都 · 美食之旅',days:3,tips:'春秋最佳，夏天较热但火锅依旧过瘾',daysPlan:[
+    {day:1,morning:'抵达成都 → 宽窄巷子 → 人民公园鹤鸣茶社',afternoon:'武侯祠 → 锦里古街',evening:'春熙路 → 太古里，推荐：火锅/串串香',stay:'春熙路/太古里附近'},
+    {day:2,morning:'大熊猫繁育研究基地（早去！熊猫9点后睡觉）',afternoon:'杜甫草堂 → 青羊宫',evening:'建设路小吃街，推荐：钵钵鸡、蛋烘糕、冰粉',stay:'春熙路/太古里附近'},
+    {day:3,morning:'都江堰一日游（高铁30分钟）',afternoon:'青城山（如体力允许）→ 返回成都',evening:'最后一顿火锅 → 返程',stay:''}
+  ]},
+  dali: {name:'大理 · 苍山洱海',days:3,tips:'3-5月/9-11月最佳，避开雨季',daysPlan:[
+    {day:1,morning:'抵达大理 → 大理古城漫步',afternoon:'崇圣寺三塔 → 天龙八部影视城',evening:'古城人民路酒吧街，推荐：烤乳扇、酸辣鱼',stay:'大理古城客栈'},
+    {day:2,morning:'洱海环湖（租电动车/自驾）→ 喜洲古镇',afternoon:'双廊古镇 → 挖色码头 → 小普陀',evening:'双廊日落 → 推荐：喜洲粑粑、砂锅鱼',stay:'双廊海景客栈'},
+    {day:3,morning:'苍山索道上山 → 寂照庵（最美尼姑庵）',afternoon:'寂照庵吃斋饭 → 下山返程',evening:'伴手礼：大理雪花银、扎染布艺',stay:''}
+  ]},
+  hangzhou: {name:'杭州 · 西湖江南',days:2,tips:'春秋最佳，避开黄金周',daysPlan:[
+    {day:1,morning:'西湖环湖 → 断桥残雪 → 白堤 → 孤山',afternoon:'灵隐寺 → 飞来峰 → 龙井村品茶',evening:'河坊街/南宋御街，推荐：西湖醋鱼、东坡肉',stay:'西湖边/武林广场'},
+    {day:2,morning:'西溪湿地（非诚勿扰取景地）',afternoon:'雷峰塔 → 花港观鱼 → 返程',evening:'伴手礼：龙井茶、藕粉、丝绸',stay:''}
+  ]}
+};
+function generateSmartItinerary() {
+  var dest = document.getElementById('smartDest').value;
+  var container = document.getElementById('smartItineraryResult');
+  if (!dest) { container.innerHTML = ''; return; }
+  var data = smartItineraries[dest];
+  if (!data) { container.innerHTML = '<div class="empty-hint">暂无该目的地数据</div>'; return; }
+  var html = '<div style="background:var(--c-card-alt);border-radius:12px;padding:14px;margin-bottom:10px;">';
+  html += '<div style="font-weight:700;color:var(--c-text-blue);font-size:0.95rem;margin-bottom:4px;">📍 '+data.name+' · '+data.days+'天行程</div>';
+  html += '<div style="font-size:0.78rem;color:var(--c-text-sub);margin-bottom:10px;">💡 '+data.tips+'</div>';
+  data.daysPlan.forEach(function(d){
+    html += '<div style="margin-bottom:10px;border-left:3px solid var(--c-primary);padding-left:10px;">';
+    html += '<div style="font-weight:600;font-size:0.85rem;color:var(--c-primary-deep);">Day '+d.day+'</div>';
+    if (d.morning) html += '<div style="font-size:0.8rem;margin:3px 0;">☀️ 上午：'+d.morning+'</div>';
+    if (d.afternoon) html += '<div style="font-size:0.8rem;margin:3px 0;">🌤️ 下午：'+d.afternoon+'</div>';
+    if (d.evening) html += '<div style="font-size:0.8rem;margin:3px 0;">🌙 晚上：'+d.evening+'</div>';
+    if (d.stay) html += '<div style="font-size:0.8rem;color:var(--c-accent);margin:3px 0;">🏨 住宿：'+d.stay+'</div>';
+    html += '</div>';
+  });
+  html += '<button class="btn btn-outline btn-sm" style="width:100%;" onclick="applySmartItinerary()">📋 应用此行程到计划</button>';
+  html += '</div>';
+  container.innerHTML = html;
+}
+function applySmartItinerary() {
+  var dest = document.getElementById('smartDest').value;
+  var data = smartItineraries[dest];
+  if (!data) return;
+  document.getElementById('travelName').value = data.name;
+  document.getElementById('travelDays').value = data.days;
+  document.getElementById('travelType').value = data.days<=3?'short':'long';
+  switchTab('travel','travel-plan');
+  showToast('✅ 行程已填入出游计划，请完善日期和预算');
+}
+// ============ Todo待办模块 ============
+var todoState = { priority:'low', filter:'all' };
+var todoIcons = {study:'📚',work:'💼',life:'🏠',bake:'🧁',travel:'✈️',finance:'💰',other:'📌'};
+var todoLabels = {study:'考研学习',work:'护理工作',life:'日常生活',bake:'烘焙计划',travel:'出行准备',finance:'理财记账',other:'其他'};
+function setTodoPriority(p) {
+  todoState.priority = p;
+  document.querySelectorAll('#todo-add .filter-chip').forEach(function(c){c.classList.remove('active');});
+  event.target.classList.add('active');
+}
+function addTodo() {
+  var title = document.getElementById('todoTitle').value.trim();
+  if (!title) { showToast('请输入任务标题'); return; }
+  var todos = Store.get('todos', []);
+  todos.push({
+    title: title,
+    category: document.getElementById('todoCategory').value,
+    priority: todoState.priority,
+    due: document.getElementById('todoDue').value,
+    note: document.getElementById('todoNote').value,
+    done: false,
+    created: new Date().toISOString().slice(0,10)
+  });
+  Store.set('todos', todos);
+  document.getElementById('todoTitle').value = '';
+  document.getElementById('todoNote').value = '';
+  document.getElementById('todoDue').value = '';
+  todoState.priority = 'low';
+  renderTodo();
+  showToast('✅ 任务已添加');
+}
+function toggleTodo(i) {
+  var todos = Store.get('todos', []);
+  if (todos[i]) { todos[i].done = !todos[i].done; Store.set('todos', todos); renderTodo(); }
+}
+function delTodo(i) {
+  var todos = Store.get('todos', []);
+  todos.splice(i,1); Store.set('todos', todos); renderTodo(); showToast('已删除');
+}
+function setTodoFilter(f) {
+  todoState.filter = f;
+  renderTodo();
+}
+function renderTodo() {
+  var todos = Store.get('todos', []);
+  // Filters
+  var filterHtml = '<span class="filter-chip'+(todoState.filter==='all'?' active':'')+'" onclick="setTodoFilter(\'all\')">全部</span>';
+  filterHtml += '<span class="filter-chip'+(todoState.filter==='active'?' active':'')+'" onclick="setTodoFilter(\'active\')">未完成</span>';
+  filterHtml += '<span class="filter-chip'+(todoState.filter==='done'?' active':'')+'" onclick="setTodoFilter(\'done\')">已完成</span>';
+  filterHtml += '<span class="filter-chip'+(todoState.filter==='study'?' active':'')+'" onclick="setTodoFilter(\'study\')">📚 学习</span>';
+  filterHtml += '<span class="filter-chip'+(todoState.filter==='work'?' active':'')+'" onclick="setTodoFilter(\'work\')">💼 工作</span>';
+  document.getElementById('todoFilters').innerHTML = filterHtml;
+  // Filter
+  var filtered = todos;
+  if (todoState.filter === 'active') filtered = todos.filter(function(t){return !t.done;});
+  else if (todoState.filter === 'done') filtered = todos.filter(function(t){return t.done;});
+  else if (todoState.filter !== 'all') filtered = todos.filter(function(t){return t.category===todoState.filter;});
+  // Render
+  if (filtered.length === 0) {
+    document.getElementById('todoItems').innerHTML = '<div class="empty-hint">暂无待办任务，去添加一个吧 ✨</div>';
+  } else {
+    document.getElementById('todoItems').innerHTML = filtered.map(function(t,i){
+      var origIdx = todos.indexOf(t);
+      var icon = todoIcons[t.category] || '📌';
+      var prioColor = t.priority==='high'?'#e74c3c':t.priority==='mid'?'#f39c12':'#27ae60';
+      var dueHtml = t.due ? '<span style="font-size:0.7rem;color:var(--c-text-sub);">📅 '+t.due+'</span>' : '';
+      return '<div class="check-item'+(t.done?' done':'')+'" style="padding:12px;">'
+        + '<div class="check-box" onclick="toggleTodo('+origIdx+')"><svg viewBox="0 0 24 24"><polyline points="4,12 10,18 20,6"></polyline></svg></div>'
+        + '<div style="flex:1;min-width:0;">'
+        + '<div style="display:flex;align-items:center;gap:6px;"><span style="font-size:0.85rem;font-weight:500;">'+icon+' '+t.title+'</span><span style="width:6px;height:6px;border-radius:50%;background:'+prioColor+';flex-shrink:0;"></span></div>'
+        + '<div style="display:flex;gap:8px;margin-top:4px;">'+dueHtml+'<span style="font-size:0.7rem;color:var(--c-accent);">'+todoLabels[t.category]+'</span></div>'
+        + '</div>'
+        + '<span style="cursor:pointer;font-size:0.85rem;opacity:0.5;padding:4px;" onclick="delTodo('+origIdx+')">🗑️</span>'
+        + '</div>';
+    }).join('');
+  }
+}
+// ============ 初始化 ============
+function initAll() {
+  renderHome(); renderDailyCheck(); renderMonthGrid(); renderExamKit(); initReviewMonths(); initWord();
+  renderQuizCat(); renderWrongList(); renderBake(bakeBasic,'bakeBasicList'); renderBake(bakeAdv,'bakeAdvList'); renderBakeShop(); renderBakeTools();
+  renderBudgetCat(); renderBudget(); renderSchedule(); renderTodo();
+  renderShiftInput(); renderTodayShiftBanner();
+  // 自动添加行程第一天
+  if (document.querySelectorAll('#tripDailyPlan .timeline-item').length === 0) addTripDay();
+}
+setTimeout(initAll, 300);
+// 监听行程预算输入
+document.addEventListener('input', function(e){
+  if (['tripCostTransport','tripCostHotel','tripCostFood','tripCostTicket'].indexOf(e.target.id)>-1) updateTripCost();
+});
+</script></body></html>
